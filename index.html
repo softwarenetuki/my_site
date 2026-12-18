@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>software netuki | 個人開発ログ・制作物</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-sub: #eef1f5;
+      --text: #1f242d;
+      --muted: #5c6675;
+      --border: #dfe4ec;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --thumb-bg: #e5eaf1;
+      --news-release-bg: #e0f2fe;
+      --news-release-text: #0369a1;
+      --news-update-bg: #dcfce7;
+      --news-update-text: #15803d;
+      --radius: 10px;
+      --max-width: 980px;
+    }
+
+    /* ダークモード配色 */
+    [data-theme="dark"] {
+      --bg: #0f131a;
+      --surface: #181e29;
+      --surface-sub: #222a38;
+      --text: #e6ebf2;
+      --muted: #9aa5b5;
+      --border: #2a3444;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+      --thumb-bg: #202836;
+      --news-release-bg: rgba(56, 189, 248, 0.16);
+      --news-release-text: #7dd3fc;
+      --news-update-bg: rgba(74, 222, 128, 0.16);
+      --news-update-text: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ヘッダー */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    /* メインレイアウト */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* ヒーロー（コンセプト宣言） */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      margin-bottom: 36px;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      list-style: none;
+    }
+
+    .hero-points li {
+      font-size: 0.82rem;
+      background: var(--surface-sub);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-sub);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
+    }
+
+    /* セクション見出し */
+    section {
+      margin-bottom: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.22rem;
+    }
+
+    .section-header span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ニュース欄 */
+    .news-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 20px;
+    }
+
+    .news-list {
+      list-style: none;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 92px 64px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .news-tag {
+      display: inline-block;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .news-tag.release {
+      background: var(--news-release-bg);
+      color: var(--news-release-text);
+    }
+
+    .news-tag.update {
+      background: var(--news-update-bg);
+      color: var(--news-update-text);
+    }
+
+    .news-text a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* カテゴリー絞り込み */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="dark"] .filter-btn.active,
+    [data-theme="dark"] .filter-btn:hover {
+      color: #0b1120;
+    }
+
+    /* ブログ記事一覧（4件） */
+    .post-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .post-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .post-cat {
+      background: var(--surface-sub);
+      color: var(--text);
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .post-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .post-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 制作物カード */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .work-thumb {
+      height: 136px;
+      background: var(--thumb-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .work-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .work-type {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .work-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .work-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .work-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .work-tags span {
+      font-size: 0.72rem;
+      background: var(--surface-sub);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    .work-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* プロフィール・フッター */
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .about-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .about-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 680px) {
+      .post-list {
+        grid-template-columns: 1fr;
+      }
+      .news-item {
+        grid-template-columns: auto auto;
+        gap: 6px 10px;
+      }
+      .news-text {
+        grid-column: 1 / -1;
+      }
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="site-title">
+        software netuki
+        <span class="site-badge">LAB</span>
+      </a>
+      <div class="header-right">
+        <nav>
+          <a href="#news">ニュース</a>
+          <a href="#blog">ブログ</a>
+          <a href="#works">制作物</a>
+          <a href="#about">プロフィール</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切り替え">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">ダーク</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- コンセプト宣言 -->
+    <section class="hero">
+      <div class="hero-label">Personal Lab / Dev Log &amp; Works</div>
+      <h1>作ったものと、試して学んだことの記録。</h1>
+      <p>
+        自作のWebサイト・ゲーム・ツールの公開と、開発や検証の過程でつまずいたポイント・気づきを書き残す個人ラボです。
+      </p>
+      <ul class="hero-points">
+        <li>Webサイト・ツール開発</li>
+        <li>自作ゲーム制作</li>
+        <li>Linux・ネットワーク・検証メモ</li>
+      </ul>
+      <div class="hero-actions">
+        <a href="#blog" class="btn btn-primary">記事を読む</a>
+        <a href="#works" class="btn">制作物を見る</a>
+      </div>
+    </section>
+
+    <!-- ニュース（更新情報・公開情報） -->
+    <section id="news">
+      <div class="section-header">
+        <h2>ニュース・更新情報</h2>
+        <span>自作サイトやゲームの公開・アップデート</span>
+      </div>
+      <div class="news-box">
+        <ul class="news-list">
+          <li class="news-item">
+            <span class="news-date">2026.12.18</span>
+            <span class="news-tag release">公開</span>
+            <span class="news-text"><a href="#blog">個人サイト「software netuki」のたたき台を公開しました。</a></span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.12.12</span>
+            <span class="news-tag update">更新</span>
+            <span class="news-text"><a href="https://softwarenetuki.github.io/freepass_navi/" target="_blank" rel="noopener noreferrer">「フリー切符ナビ」の旅行テーマ分類を11種類に拡張しました。</a></span>
+          </li>
+          <li class="news-item">
+            <span class="news-date">2026.12.05</span>
+            <span class="news-tag update">更新</span>
+            <span class="news-text"><a href="#works">経済・物流シミュレーションゲームのマップ仕様（24×18グリッド）を整理しました。</a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ブログ一覧（4件表示＋カテゴリー絞り込み） -->
+    <section id="blog">
+      <div class="section-header">
+        <h2>最新の記事（4件）</h2>
+        <span>カテゴリーで絞り込みできます</span>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="カテゴリー絞り込み">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="開発記">開発記</button>
+        <button class="filter-btn" data-filter="技術メモ">技術メモ</button>
+        <button class="filter-btn" data-filter="ゲーム制作">ゲーム制作</button>
+        <button class="filter-btn" data-filter="雑記">雑記</button>
+      </div>
+
+      <div class="post-list" id="postList">
+        <article class="post-card" data-category="開発記">
+          <div class="post-meta">
+            <span class="post-no">No.004</span>
+            <time datetime="2026-12-18">2026.12.18</time>
+            <span class="post-cat">開発記</span>
+          </div>
+          <h3><a href="#">このサイトにニュース欄とダークモードを追加した記録</a></h3>
+          <p>CSS変数を使ってライト／ダークを切り替え、設定をブラウザに保存するシンプルな実装メモ。</p>
+        </article>
+
+        <article class="post-card" data-category="開発記">
+          <div class="post-meta">
+            <span class="post-no">No.003</span>
+            <time datetime="2026-12-15">2026.12.15</time>
+            <span class="post-cat">開発記</span>
+          </div>
+          <h3><a href="#">ブログ＋制作物まとめサイトの構成を考えたメモ</a></h3>
+          <p>静的サイトとして軽く・無料で運用するために、記事と作品紹介をどう分けたかをまとめました。</p>
+        </article>
+
+        <article class="post-card" data-category="ゲーム制作">
+          <div class="post-meta">
+            <span class="post-no">No.002</span>
+            <time datetime="2026-12-10">2026.12.10</time>
+            <span class="post-cat">ゲーム制作</span>
+          </div>
+          <h3><a href="#">経済・物流シミュレーションゲームのマップ設計</a></h3>
+          <p>24×18グリッド上で街の成長と物流ルートをどう表現するか、試作段階の仕様メモです。</p>
+        </article>
+
+        <article class="post-card" data-category="技術メモ">
+          <div class="post-meta">
+            <span class="post-no">No.001</span>
+            <time datetime="2026-12-01">2026.12.01</time>
+            <span class="post-cat">技術メモ</span>
+          </div>
+          <h3><a href="#">古いPCにLinuxを入れて検証環境として復活させた記録</a></h3>
+          <p>眠っていた4GB RAMのPCを初期化して、ネットワークやサーバー周りの検証用にセットアップした手順です。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 制作物 -->
+    <section id="works">
+      <div class="section-header">
+        <h2>制作物（サイト・ゲーム・ツール）</h2>
+        <span>公開中・開発中のプロジェクト</span>
+      </div>
+
+      <div class="works-grid">
+        <article class="work-card">
+          <div class="work-thumb">SITE / FREE PASS NAVI</div>
+          <div class="work-body">
+            <div class="work-type">Webサイト</div>
+            <h3>フリー切符ナビ</h3>
+            <p>目的地や旅行テーマから、関東・山梨エリアで利用できるお得な鉄道フリー切符を探せる診断ガイド。</p>
+            <div class="work-tags">
+              <span>HTML / CSS / JS</span>
+              <span>GitHub Pages</span>
+            </div>
+            <a href="https://softwarenetuki.github.io/freepass_navi/" target="_blank" rel="noopener noreferrer" class="work-link">サイトを見る →</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-thumb">GAME / PROTOTYPE</div>
+          <div class="work-body">
+            <div class="work-type">自作ゲーム（開発中）</div>
+            <h3>経済・物流シミュレーション</h3>
+            <p>自治体との土地交渉や倉庫・資源階層を組み合わせ、街を育てていくシングルプレイのシミュレーションゲーム。</p>
+            <div class="work-tags">
+              <span>24×18グリッド</span>
+              <span>開発中</span>
+            </div>
+            <a href="#" class="work-link">詳細・開発ログを見る →</a>
+          </div>
+        </article>
+
+        <article class="work-card">
+          <div class="work-thumb">APP / ANDROID</div>
+          <div class="work-body">
+            <div class="work-type">Androidアプリ（開発中）</div>
+            <h3>ジャイロ連動アラーム</h3>
+            <p>スマホを一定時間連続で動かさないと止まらない、寝坊防止用のシンプルなアラームアプリ。</p>
+            <div class="work-tags">
+              <span>Kotlin</span>
+              <span>Android SDK</span>
+            </div>
+            <a href="#" class="work-link">詳細を見る →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- プロフィール -->
+    <section id="about">
+      <div class="section-header">
+        <h2>プロフィール</h2>
+      </div>
+      <div class="about-box">
+        <div>
+          <h3>ねつき（software netuki）</h3>
+          <p>
+            個人でWebツール・ゲーム・アプリを作りながら、サーバーやセキュリティ、Linux環境などの勉強・検証ログを残しています。
+          </p>
+        </div>
+        <div class="about-links" id="contact">
+          <a href="#" class="btn">X（旧Twitter）</a>
+          <a href="#" class="btn">note</a>
+          <a href="#" class="btn">お問い合わせフォーム</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">免責事項</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+    <p>&copy; 2026 software netuki</p>
+  </footer>
+
+  <!-- ダークモード＆カテゴリー絞り込みJS -->
+  <script>
+    // ダークモード切り替え（localStorageに保存）
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'ライト';
+      } else {
+        root.removeAttribute('data-theme');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'ダーク';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('theme', nextTheme);
+    });
+
+    // カテゴリー絞り込み
+    const buttons = document.querySelectorAll('.filter-btn');
+    const posts = document.querySelectorAll('.post-card');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.dataset.filter;
+        posts.forEach(post => {
+          post.style.display = (filter === 'all' || post.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
