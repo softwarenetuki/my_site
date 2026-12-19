@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found | software netuki</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-sub: #eef1f5;
+      --text: #1f242d;
+      --muted: #5c6675;
+      --border: #dfe4ec;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 10px;
+      --max-width: 980px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f131a;
+      --surface: #181e29;
+      --surface-sub: #222a38;
+      --text: #e6ebf2;
+      --muted: #9aa5b5;
+      --border: #2a3444;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .site-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent); }
+
+    main {
+      flex: 1;
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+    }
+
+    .error-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 { font-size: 1.55rem; line-height: 1.4; margin-bottom: 10px; }
+
+    .error-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+
+    .error-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      word-break: break-all;
+      color: var(--muted);
+    }
+
+    .construction-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed #eab308;
+      background: rgba(234, 179, 8, 0.12);
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--surface-sub); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="site-title">software netuki <span class="site-badge">LAB</span></a>
+      <div class="header-right">
+        <nav>
+          <a href="./index.html">ホーム</a>
+          <a href="./archive.html">記事一覧</a>
+          <a href="./index.html#works">制作物</a>
+          <a href="./index.html#retro-corner">レトロ</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切り替え">
+          <span id="themeIcon">🌙</span><span id="themeLabel">ダーク</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="error-card" aria-labelledby="errorTitle">
+      <div class="error-code">HTTP 404 / NOT FOUND</div>
+      <h1 id="errorTitle">ページが見つかりませんでした。</h1>
+      <p class="error-desc">URLが変更されたか、削除されたか、まだ公開前のページの可能性があります。</p>
+
+      <div class="error-path" id="requestedPath">アクセス先: 確認中...</div>
+
+      <div class="construction-note" role="status">
+        <span aria-hidden="true">🚧</span>
+        <span>裏ページや工事中コーナーへのリンクだった場合は、トップのレトロコーナーから最新の状況をご確認ください。</span>
+      </div>
+
+      <div class="actions">
+        <a href="./index.html" class="btn btn-primary">ホームへ戻る</a>
+        <a href="./archive.html" class="btn">記事一覧を見る</a>
+        <a href="./index.html#retro-corner" class="btn">レトロコーナーへ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>&copy; 2026 software netuki</p></footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'ライト';
+      } else {
+        root.removeAttribute('data-theme');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'ダーク';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    const pathEl = document.getElementById('requestedPath');
+    if (pathEl) {
+      pathEl.textContent = `アクセス先: ${location.pathname}${location.search}`;
+    }
+  </script>
+</body>
+</html>
