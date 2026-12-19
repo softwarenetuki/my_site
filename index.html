@@ -143,6 +143,7 @@
     }
 
     .btn:hover { background: var(--surface-sub); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     [data-theme="dark"] .btn-primary { color: #0b1120; }
@@ -263,6 +264,20 @@
     .clap-count { font-size: 0.86rem; color: var(--muted); }
     .clap-form { display: flex; gap: 8px; margin-bottom: 10px; }
     .clap-form input { flex: 1; min-width: 0; padding: 7px 10px; font-size: 0.84rem; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text); }
+    .clap-feedback {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .clap-feedback.is-error {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+    }
     .clap-log { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 110px; overflow-y: auto; font-size: 0.8rem; color: var(--muted); }
     .clap-log li { background: var(--surface-sub); padding: 5px 8px; border-radius: 6px; }
 
@@ -363,7 +378,7 @@
     <section id="retro-corner">
       <div class="section-header">
         <h2>平成レトロ・コーナー</h2>
-        <div class="section-meta"><span>Worker共有カウンター＋ローカル拍手</span></div>
+        <div class="section-meta"><span>Worker共有カウンター＋共有拍手</span></div>
       </div>
 
       <div class="retro-marquee" aria-label="流れるお知らせ">
@@ -391,18 +406,19 @@
           <button type="button" class="btn retro-btn" id="counterPlusBtn" style="margin-top: 8px;">+1 進める（ローカルテスト）</button>
         </div>
 
-        <div class="retro-card">
+        <div class="retro-card" id="clapCard">
           <div class="retro-title">WEB CLAP / 拍手</div>
-          <p class="retro-desc">ログイン不要で「見たよ！」「よかったよ！」を送れるコーナーです。</p>
+          <p class="retro-desc">ログイン不要で拍手や応援コメントを送れます（管理人へ通知されます）。</p>
           <div class="clap-row">
             <button type="button" class="btn btn-primary retro-btn" id="clapBtn">👏 拍手する</button>
             <span class="clap-count">累計: <strong id="clapCount">0</strong> 回</span>
           </div>
           <form id="clapForm" class="clap-form">
             <label for="clapMsg" class="sr-only">一言メッセージ</label>
-            <input type="text" id="clapMsg" maxlength="80" placeholder="一言メッセージ（例: ゲーム面白そう！）" />
-            <button type="submit" class="btn retro-btn">残す</button>
+            <input type="text" id="clapMsg" maxlength="120" placeholder="一言メッセージ（120文字まで・任意）" />
+            <button type="submit" class="btn retro-btn" id="clapSubmitBtn">残す</button>
           </form>
+          <p class="clap-feedback" id="clapFeedback" role="status" aria-live="polite" hidden></p>
           <ul class="clap-log" id="clapLog"></ul>
         </div>
 
@@ -566,13 +582,11 @@
       }
     })();
 
-    // Cloudflare Worker カウンター＋キリ番＋Web拍手
+    // Cloudflare Worker カウンター＋キリ番
     (() => {
       const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
       const SESSION_KEY = "kiriban_counted";
       const FALLBACK_COUNTER_KEY = "retro_access_count_v1";
-      const CLAP_COUNT_KEY = "retro_clap_count_v1";
-      const CLAP_MSG_KEY = "retro_clap_msgs_v1";
       const KIRIBAN_LIST = [77, 100, 222, 333, 500, 777, 1000, 7777, 10000];
 
       const cardEl = document.getElementById("counterCard");
@@ -582,11 +596,6 @@
       const tweetBtn = document.getElementById("kiribanTweetBtn");
       const copyBtn = document.getElementById("kiribanCopyBtn");
       const plusBtn = document.getElementById("counterPlusBtn");
-      const clapBtn = document.getElementById("clapBtn");
-      const clapCountEl = document.getElementById("clapCount");
-      const clapForm = document.getElementById("clapForm");
-      const clapInput = document.getElementById("clapMsg");
-      const clapLogEl = document.getElementById("clapLog");
 
       let currentCount = null;
       let currentIsKiriban = false;
@@ -685,39 +694,170 @@
         applyLocalFallback(true);
       });
 
+      initCounter();
+    })();
+
+    // Cloudflare Worker 共有Web拍手（200/429/400対応・3秒クールダウン・ローカルフォールバック）
+    (() => {
+      const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
+      const CLAP_COUNT_KEY = "retro_clap_count_v1";
+      const CLAP_MSG_KEY = "retro_clap_msgs_v1";
+      const COOLDOWN_MS = 3000;
+
+      const THANK_YOU_MESSAGES = [
+        "拍手ありがとうございます！開発の励みになります。",
+        "見に来てくれてありがとう！次の更新も準備中です。",
+        "レアお礼：実はこのサイト、ダークモードの色味にかなりこだわってます。",
+        "今日もどこかでコードをいじっています。ゆっくりしていってね。"
+      ];
+
+      const clapBtn = document.getElementById("clapBtn");
+      const clapSubmitBtn = document.getElementById("clapSubmitBtn");
+      const clapCountEl = document.getElementById("clapCount");
+      const clapForm = document.getElementById("clapForm");
+      const clapInput = document.getElementById("clapMsg");
+      const clapFeedbackEl = document.getElementById("clapFeedback");
+      const clapLogEl = document.getElementById("clapLog");
+
+      if (!clapBtn || !clapCountEl || !clapForm || !clapInput || !clapFeedbackEl || !clapLogEl) return;
+
       let clapCount = Number(localStorage.getItem(CLAP_COUNT_KEY) || "0");
       let clapMsgs = JSON.parse(localStorage.getItem(CLAP_MSG_KEY) || "[]");
+      let cooldownTimer = null;
+      let isSending = false;
 
-      function renderClaps() {
-        clapCountEl.textContent = String(clapCount);
+      function pickRandomThankYou() {
+        return THANK_YOU_MESSAGES[Math.floor(Math.random() * THANK_YOU_MESSAGES.length)];
+      }
+
+      function showFeedback(text, isError = false) {
+        clapFeedbackEl.textContent = text;
+        clapFeedbackEl.classList.toggle("is-error", isError);
+        clapFeedbackEl.hidden = false;
+      }
+
+      function renderLocalLog() {
         clapLogEl.innerHTML = "";
-        clapMsgs.slice(0, 5).forEach(msg => {
+        clapMsgs.slice(0, 5).forEach((msg) => {
           const li = document.createElement("li");
-          li.textContent = `👏 ${msg}`;
+          li.textContent = `💬 ${msg}`;
           clapLogEl.appendChild(li);
         });
       }
 
-      clapBtn?.addEventListener("click", () => {
-        clapCount += 1;
+      function setCooldown(ms = COOLDOWN_MS) {
+        clapBtn.disabled = true;
+        if (clapSubmitBtn) clapSubmitBtn.disabled = true;
+        clearTimeout(cooldownTimer);
+        cooldownTimer = setTimeout(() => {
+          if (!isSending) {
+            clapBtn.disabled = false;
+            if (clapSubmitBtn) clapSubmitBtn.disabled = false;
+          }
+        }, ms);
+      }
+
+      function saveCount(nextCount) {
+        clapCount = nextCount;
         localStorage.setItem(CLAP_COUNT_KEY, String(clapCount));
-        renderClaps();
+        clapCountEl.textContent = String(clapCount);
+      }
+
+      async function fetchSharedClapCount() {
+        clapCountEl.textContent = String(clapCount);
+        try {
+          const res = await fetch(`${API_BASE}/clap`, { method: "GET", mode: "cors" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (typeof data.clapCount === "number" && Number.isFinite(data.clapCount)) {
+            saveCount(data.clapCount);
+          }
+        } catch {
+          // 通信失敗時は localStorage の値を維持
+        }
+      }
+
+      async function sendClap(message = "") {
+        if (isSending) return;
+        isSending = true;
+        setCooldown(COOLDOWN_MS);
+
+        try {
+          const res = await fetch(`${API_BASE}/clap`, {
+            method: "POST",
+            mode: "cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+          });
+
+          let payload = {};
+          try {
+            payload = await res.json();
+          } catch {
+            payload = {};
+          }
+
+          if (res.status === 429) {
+            const waitSec = typeof payload.retryAfter === "number" ? payload.retryAfter : 10;
+            showFeedback(payload.error || `短時間に連続で送信されています。約${waitSec}秒待ってから再試行してください。`, true);
+            return;
+          }
+
+          if (res.status === 400 || res.status === 413 || res.status === 415) {
+            showFeedback(payload.error || "入力内容を確認してください。", true);
+            return;
+          }
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          if (typeof payload.clapCount === "number" && Number.isFinite(payload.clapCount)) {
+            saveCount(payload.clapCount);
+          } else {
+            saveCount(clapCount + 1);
+          }
+
+          if (message) {
+            clapMsgs = [message, ...clapMsgs].slice(0, 20);
+            localStorage.setItem(CLAP_MSG_KEY, JSON.stringify(clapMsgs));
+            renderLocalLog();
+            clapInput.value = "";
+            showFeedback(`💌 ${pickRandomThankYou()}（コメントを送信しました）`, false);
+          } else {
+            showFeedback(`💌 ${pickRandomThankYou()}`, false);
+          }
+        } catch {
+          // 通信エラー時のフォールバック（再送できるよう入力欄は残す）
+          saveCount(clapCount + 1);
+          if (message) {
+            clapMsgs = [message, ...clapMsgs].slice(0, 20);
+            localStorage.setItem(CLAP_MSG_KEY, JSON.stringify(clapMsgs));
+            renderLocalLog();
+          }
+          showFeedback(`💌 ${pickRandomThankYou()}（通信エラーのためローカル反映中）`, true);
+        } finally {
+          isSending = false;
+        }
+      }
+
+      clapBtn.addEventListener("click", () => {
+        sendClap("");
       });
 
-      clapForm?.addEventListener("submit", (e) => {
+      clapForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const text = clapInput.value.trim();
-        if (!text) return;
-        clapCount += 1;
-        clapMsgs = [text, ...clapMsgs].slice(0, 20);
-        localStorage.setItem(CLAP_COUNT_KEY, String(clapCount));
-        localStorage.setItem(CLAP_MSG_KEY, JSON.stringify(clapMsgs));
-        clapInput.value = "";
-        renderClaps();
+        if (!text) {
+          showFeedback("一言メッセージを入力してください。", true);
+          clapInput.focus();
+          return;
+        }
+        sendClap(text);
       });
 
-      initCounter();
-      renderClaps();
+      renderLocalLog();
+      fetchSharedClapCount();
     })();
   </script>
 </body>
