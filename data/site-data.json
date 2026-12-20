@@ -1,4 +1,5 @@
 {
+  "posts": [],
   "works": [
     {
       "date": "2026-12-20",
@@ -25,26 +26,42 @@
     {
       "date": "2026-12-20",
       "category": "制作物",
+      "type": "release",
+      "label": "公開",
       "title": "制作物公開: ぱすたび",
-      "url": "https://softwarenetuki.github.io/freepass_navi/"
+      "text": "制作物公開: ぱすたび",
+      "url": "https://softwarenetuki.github.io/freepass_navi/",
+      "link": "https://softwarenetuki.github.io/freepass_navi/"
     },
     {
       "date": "2026-12-20",
       "category": "制作物",
+      "type": "release",
+      "label": "公開",
       "title": "制作物公開: cyber_clicker",
-      "url": "https://softwarenetuki.github.io/cyber_clicker/"
+      "text": "制作物公開: cyber_clicker",
+      "url": "https://softwarenetuki.github.io/cyber_clicker/",
+      "link": "https://softwarenetuki.github.io/cyber_clicker/"
     },
     {
       "date": "2026-12-20",
       "category": "ブログ",
+      "type": "update",
+      "label": "更新",
       "title": "ブログ更新: はじめまして、ねつきです",
-      "url": "blog.html"
+      "text": "ブログ更新: はじめまして、ねつきです",
+      "url": "blog/greeting/",
+      "link": "blog/greeting/"
     },
     {
       "date": "2026-12-20",
       "category": "記事",
+      "type": "update",
+      "label": "更新",
       "title": "記事更新: テスト記事",
-      "url": "post.html?slug=testing"
+      "text": "記事更新: テスト記事",
+      "url": "post.html?slug=testing",
+      "link": "post.html?slug=testing"
     }
   ]
 }
