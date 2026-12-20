@@ -1,0 +1,26 @@
+[
+  {
+    "name": "フリー切符ナビ",
+    "tag": "自社制作",
+    "description": "目的地や旅行テーマから鉄道・バスフリー切符を探せる診断サイト。",
+    "url": "https://softwarenetuki.github.io/freepass_navi/",
+    "banner": "mybanners/myminibanner.jpeg",
+    "bannerSize": "mini"
+  },
+  {
+    "name": "software netuki（X）",
+    "tag": "SNS",
+    "description": "開発進捗やキリ番報告、個人ラボの更新情報を発信中。",
+    "url": "https://x.com/soft_netuki",
+    "banner": "",
+    "bannerSize": "mini"
+  },
+  {
+    "name": "相互リンク募集中",
+    "tag": "受付中",
+    "description": "個人開発・ブログ・レトロ系サイトのバナー交換枠（枠見本）。",
+    "url": "index.html#retro-corner",
+    "banner": "",
+    "bannerSize": "mini"
+  }
+]
