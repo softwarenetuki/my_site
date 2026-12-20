@@ -13,6 +13,7 @@
       --muted: #5c6675;
       --border: #dfe4ec;
       --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-border: #bfdbfe;
       --radius: 10px;
@@ -26,6 +27,7 @@
       --muted: #9aa5b5;
       --border: #2a3444;
       --accent: #60a5fa;
+      --accent-hover: #3b82f6;
       --accent-soft: rgba(96, 165, 250, 0.14);
       --accent-border: rgba(96, 165, 250, 0.35);
     }
@@ -35,10 +37,26 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
     a { color: inherit; text-decoration: none; }
+
+    /* layout.js 共通ヘッダー・フッター用 */
     #site-header { min-height: 65px; }
     #site-footer { min-height: 92px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .header-inner { max-width: var(--max-width); margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .site-title { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .site-badge { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-border); }
+    .header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600; color: var(--text); background: var(--surface-sub); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); }
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .footer-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+
     main { max-width: var(--max-width); margin: 0 auto; padding: 32px 20px 64px; }
     .page-head { margin-bottom: 20px; }
     .page-head h1 { font-size: 1.55rem; margin-bottom: 6px; }
@@ -115,14 +133,6 @@
     .post-card h2 a:hover { color: var(--accent); text-decoration: underline; }
     .post-card p { font-size: 0.88rem; color: var(--muted); }
     .post-slug { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: auto; }
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 24px 20px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
     @media (max-width: 680px) { .post-list { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -131,7 +141,7 @@
   <main>
     <div class="page-head">
       <h1>ブログ一覧</h1>
-      <p>タイトルをクリックすると <code>blog/&lt;slug&gt;/</code> の個別ページが開きます。</p>
+      <p>ブログのみを表示しています（記事は <a href="archive.html" style="color:var(--accent);text-decoration:underline;">archive.html</a>）。</p>
     </div>
 
     <div class="toolbar">
@@ -167,16 +177,18 @@
         return [];
       };
 
+      const isBlogItem = (p) => p && (p.kind === "blog" || (!p.file && p.kind !== "article"));
+
       const slugify = (s) => String(s || "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "");
 
-      let allPosts = [];
+      let allBlogs = [];
       let activeCategory = "all";
 
       function getCategory(post) {
-        return String(post.category || post.tag || (post.kind === "article" ? "記事" : "ブログ")).trim();
+        return String(post.category || post.tag || "ブログ").trim();
       }
 
       function getHref(post, idx) {
@@ -186,7 +198,7 @@
       }
 
       function renderFilters() {
-        const cats = ["all", ...new Set(allPosts.map(getCategory))];
+        const cats = ["all", ...new Set(allBlogs.map(getCategory))];
         const bar = document.getElementById("filterBar");
         bar.innerHTML = cats.map((cat) => (
           `<button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-cat="${esc(cat)}">${cat === "all" ? "すべて" : esc(cat)}</button>`
@@ -204,7 +216,7 @@
         const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
         const sort = document.getElementById("sortSelect").value;
 
-        let list = allPosts.filter((p) => {
+        let list = allBlogs.filter((p) => {
           const cat = getCategory(p);
           if (activeCategory !== "all" && cat !== activeCategory) return false;
           if (!q) return true;
@@ -220,10 +232,10 @@
           return String(b.date || "").localeCompare(String(a.date || ""));
         });
 
-        document.getElementById("countNote").textContent = `全${allPosts.length}件中 ${list.length}件を表示`;
+        document.getElementById("countNote").textContent = `全${allBlogs.length}件中 ${list.length}件を表示`;
         const box = document.getElementById("blogList");
         if (!list.length) {
-          box.innerHTML = '<p class="count-note">条件に一致するブログ記事はありません。</p>';
+          box.innerHTML = '<p class="count-note">条件に一致するブログはありません。</p>';
           return;
         }
 
@@ -252,9 +264,9 @@
         try {
           const res = await fetch("./data/blog.json", { cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          allPosts = normalizeList(await res.json());
+          allBlogs = normalizeList(await res.json()).filter(isBlogItem);
         } catch {
-          allPosts = [];
+          allBlogs = [];
         }
         renderFilters();
         renderList();
