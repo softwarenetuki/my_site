@@ -342,73 +342,151 @@
     function escapeHtml(value) {
       return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+    function normalizeList(data, keys = ['posts', 'items', 'articles']) {
+      if (Array.isArray(data)) return data;
+      if (data && typeof data === 'object') {
+        for (const k of keys) {
+          if (Array.isArray(data[k])) return data[k];
+        }
+      }
+      return [];
+    }
     const FALLBACK_DATA = {
       news: [{ date: "2026.12.20", type: "update", label: "更新", text: "キリ番ポップアップとバナー交換ページを追加しました。", url: "banners.html" }],
       posts: [{ id: "004", date: "2026-12-19", category: "開発記", title: "ニュース・4件ブログ・Markdown・レトロコーナーを統合した記録", summary: "フォールバック表示中です。" }],
       works: [{ category: "Web", title: "フリー切符ナビ", summary: "目的地や旅行テーマから鉄道フリー切符を探せる診断ガイド。", stack: ["HTML / CSS / JS"], url: "https://softwarenetuki.github.io/freepass_navi/" }]
     };
     let currentPosts = [], currentFilter = 'all';
+
     function renderNews(news) {
-      document.getElementById('newsList').innerHTML = news.map(item => `<li class="news-item"><span class="news-date">${escapeHtml(item.date)}</span><span class="news-tag ${item.type === 'release' ? 'release' : 'update'}">${escapeHtml(item.label)}</span><span class="news-text"><a href="${escapeHtml(item.url)}" ${String(item.url || '').startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(item.text)}</a></span></li>`).join('');
+      const list = Array.isArray(news) ? news : [];
+      const valid = list.filter(item => item && (item.text || item.title || item.summary));
+      const box = document.getElementById('newsList');
+      if (!valid.length) {
+        box.innerHTML = '<li class="news-item"><span class="news-date">--</span><span class="news-tag update">更新</span><span class="news-text">表示できるニュースはまだありません。</span></li>';
+        return;
+      }
+      box.innerHTML = valid.map(item => {
+        const text = String(item.text || item.title || item.summary || '').trim();
+        const label = String(item.label || item.category || (item.type === 'release' ? '公開' : '更新')).trim();
+        const tagClass = (item.type === 'release' || label === '制作物' || label === '公開') ? 'release' : 'update';
+        const url = String(item.url || item.link || '#').trim();
+        const date = String(item.date || '').replaceAll('-', '.');
+        return `<li class="news-item"><span class="news-date">${escapeHtml(date)}</span><span class="news-tag ${tagClass}">${escapeHtml(label)}</span><span class="news-text"><a href="${escapeHtml(url)}" ${url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(text)}</a></span></li>`;
+      }).join('');
     }
-    function renderBlog(blogs) {
+
+    function renderBlog(rawBlogs) {
       const box = document.getElementById('blogList'), status = document.getElementById('blogStatus');
-      const items = Array.isArray(blogs) ? blogs.slice(0, 4) : [];
-      if (!items.length) { box.innerHTML = '<p class="status-note">まだブログ記事はありません。</p>'; if (status) status.textContent = '表示データ: data/blog.json（0件）'; return; }
+      const all = normalizeList(rawBlogs, ['posts', 'items', 'articles']);
+      const blogs = all.filter(p => p && (p.kind === 'blog' || !p.file));
+      const items = (blogs.length ? blogs : all).slice(0, 4);
+      if (!items.length) {
+        box.innerHTML = '<p class="status-note">まだブログ記事はありません。</p>';
+        if (status) status.textContent = '表示データ: data/blog.json（0件）';
+        return;
+      }
       box.innerHTML = items.map((post, i) => {
         const slug = encodeURIComponent(post.slug || post.id || '');
         const href = post.url || (slug ? `post.html?kind=blog&slug=${slug}` : 'blog.html');
-        return `<article class="post-card"><div class="post-meta"><span class="post-no">BLOG #${escapeHtml(post.id || String(i + 1).padStart(3, '0'))}</span><time datetime="${escapeHtml(post.date || '')}">${escapeHtml(String(post.date || '').replaceAll('-', '.'))}</time>${post.category ? `<span class="post-cat">${escapeHtml(post.category)}</span>` : ''}</div><h3><a href="${escapeHtml(href)}">${escapeHtml(post.title || '(無題)')}</a></h3><p>${escapeHtml(post.summary || '')}</p></article>`;
+        const cat = post.category || post.tag || '';
+        return `<article class="post-card"><div class="post-meta"><span class="post-no">BLOG #${escapeHtml(post.id || String(i + 1).padStart(3, '0'))}</span><time datetime="${escapeHtml(post.date || '')}">${escapeHtml(String(post.date || '').replaceAll('-', '.'))}</time>${cat ? `<span class="post-cat">${escapeHtml(cat)}</span>` : ''}</div><h3><a href="${escapeHtml(href)}">${escapeHtml(post.title || '(無題)')}</a></h3><p>${escapeHtml(post.summary || post.description || '')}</p></article>`;
       }).join('');
       if (status) status.textContent = `表示データ: data/blog.json（最新${items.length}件を表示中）`;
     }
+
     function renderFilters(posts) {
-      const categories = ['all', ...new Set(posts.map(p => p.category))];
+      const categories = ['all', ...new Set(posts.map(p => p.category || p.tag || '記事'))];
       const bar = document.getElementById('filterBar');
       bar.innerHTML = categories.map(cat => `<button class="filter-btn ${cat === currentFilter ? 'active' : ''}" data-filter="${escapeHtml(cat)}">${cat === 'all' ? 'すべて' : escapeHtml(cat)}</button>`).join('');
       bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; renderFilters(currentPosts); renderPosts(); }));
     }
+
     function renderPosts() {
-      const sorted = [...currentPosts].sort((a, b) => b.date.localeCompare(a.date));
-      const latestFour = (currentFilter === 'all' ? sorted : sorted.filter(p => p.category === currentFilter)).slice(0, 4);
-      document.getElementById('postList').innerHTML = latestFour.map(post => `<article class="post-card"><div class="post-meta"><span class="post-no">No.${escapeHtml(post.id)}</span><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date.replaceAll('-', '.'))}</time><span class="post-cat">${escapeHtml(post.category)}</span></div><h3><a href="post.html?id=${encodeURIComponent(post.id)}">${escapeHtml(post.title)}</a></h3><p>${escapeHtml(post.summary)}</p></article>`).join('');
+      const box = document.getElementById('postList');
+      if (!currentPosts.length) {
+        box.innerHTML = '<p class="status-note">まだ記事はありません。</p>';
+        return;
+      }
+      const sorted = [...currentPosts].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const latestFour = (currentFilter === 'all' ? sorted : sorted.filter(p => (p.category || p.tag || '記事') === currentFilter)).slice(0, 4);
+      box.innerHTML = latestFour.map((post, i) => {
+        const cat = post.category || post.tag || '記事';
+        const idOrSlug = post.id || post.slug || String(i + 1).padStart(3, '0');
+        const href = post.slug
+          ? `post.html?slug=${encodeURIComponent(post.slug)}`
+          : `post.html?id=${encodeURIComponent(idOrSlug)}`;
+        return `<article class="post-card"><div class="post-meta"><span class="post-no">No.${escapeHtml(idOrSlug)}</span><time datetime="${escapeHtml(post.date || '')}">${escapeHtml(String(post.date || '').replaceAll('-', '.'))}</time><span class="post-cat">${escapeHtml(cat)}</span></div><h3><a href="${escapeHtml(href)}">${escapeHtml(post.title || '(無題)')}</a></h3><p>${escapeHtml(post.summary || post.description || '')}</p></article>`;
+      }).join('');
     }
+
     function renderWorks(works) {
       const grid = document.getElementById('worksGrid');
       if (!grid || grid.children.length > 0) return;
       grid.innerHTML = works.map(work => {
-        const thumbSrc = work.thumb || (Array.isArray(work.images) ? work.images[0] : '');
+        const thumbSrc = work.thumb || work.image || (Array.isArray(work.images) ? work.images[0] : '');
         const thumbHtml = thumbSrc ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(work.title || '')}" loading="lazy">` : escapeHtml(work.category || work.type || 'WORK');
         const tags = Array.isArray(work.stack) ? work.stack : (Array.isArray(work.tags) ? work.tags : (work.category ? [work.category] : []));
         const href = work.url || 'product.html';
         const isExternal = Boolean(work.external || String(href).startsWith('http'));
-        return `<article class="work-card"><div class="work-thumb">${thumbHtml}</div><div class="work-body"><div class="work-type">${escapeHtml(work.category || work.type || '制作物')}</div><h3>${escapeHtml(work.title || '')}</h3><p>${escapeHtml(work.summary || work.description || '')}</p><div class="work-tags">${tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div><a href="${escapeHtml(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="work-link">${escapeHtml(work.linkLabel || (isExternal ? 'サイトを見る →' : '詳細を見る →'))}</a></div></article>`;
+        return `<article class="work-card"><div class="work-thumb">${thumbHtml}</div><div class="work-body"><div class="work-type">${escapeHtml(work.category || work.type || '制作物')}</div><h3>${escapeHtml(work.title || '')}</h3><p>${escapeHtml(work.summary || work.detail || work.description || '')}</p><div class="work-tags">${tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div><a href="${escapeHtml(href)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="work-link">${escapeHtml(work.linkLabel || (isExternal ? 'サイトを見る →' : '詳細を見る →'))}</a></div></article>`;
       }).join('');
     }
+
     (async () => {
       const statusEl = document.getElementById('dataStatus');
+      let siteData = null;
+      let blogData = null;
+
       try {
         const res = await fetch('./data/site-data.json', { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        currentPosts = data.posts || [];
-        renderNews(data.news || []); renderFilters(currentPosts); renderPosts(); renderWorks(data.works || []);
-        statusEl.textContent = '表示データ: data/site-data.json（最新4件を表示中）';
+        siteData = await res.json();
       } catch {
-        currentPosts = FALLBACK_DATA.posts;
-        renderNews(FALLBACK_DATA.news); renderFilters(currentPosts); renderPosts(); renderWorks(FALLBACK_DATA.works);
-        statusEl.textContent = 'ローカル直開きのためフォールバック表示中です。';
+        siteData = null;
       }
+
       try {
         const bRes = await fetch('./data/blog.json', { cache: 'no-store' });
         if (!bRes.ok) throw new Error(`HTTP ${bRes.status}`);
-        renderBlog(await bRes.json());
+        blogData = await bRes.json();
       } catch {
+        blogData = null;
+      }
+
+      if (siteData) {
+        renderNews(siteData.news || []);
+        renderWorks(siteData.works || []);
+        const sitePosts = Array.isArray(siteData.posts) ? siteData.posts : [];
+        if (sitePosts.length) {
+          currentPosts = sitePosts;
+          statusEl.textContent = '表示データ: data/site-data.json（最新4件を表示中）';
+        } else {
+          const allFromBlog = normalizeList(blogData, ['posts', 'items', 'articles']);
+          const articles = allFromBlog.filter(p => p && (p.kind === 'article' || p.file));
+          currentPosts = articles.length ? articles : allFromBlog;
+          statusEl.textContent = `表示データ: data/blog.json（最新${Math.min(currentPosts.length, 4)}件を表示中）`;
+        }
+        renderFilters(currentPosts);
+        renderPosts();
+      } else {
+        currentPosts = FALLBACK_DATA.posts;
+        renderNews(FALLBACK_DATA.news);
+        renderFilters(currentPosts);
+        renderPosts();
+        renderWorks(FALLBACK_DATA.works);
+        statusEl.textContent = 'ローカル直開きのためフォールバック表示中です。';
+      }
+
+      if (blogData) {
+        renderBlog(blogData);
+      } else {
         renderBlog([]);
         const bStatus = document.getElementById('blogStatus');
         if (bStatus) bStatus.textContent = 'data/blog.json を読み込めませんでした。';
       }
     })();
+
     window.addEventListener('DOMContentLoaded', () => {
       if (location.hash === '#retro-corner') {
         const target = document.getElementById('retro-corner');
