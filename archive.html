@@ -3,72 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>記事一覧 | software netuki</title>
+  <title>記事アーカイブ | software netuki</title>
   <style>
-    :root { --bg:#f6f7f9; --surface:#fff; --surface-sub:#eef1f5; --text:#1f242d; --muted:#5c6675; --border:#dfe4ec; --accent:#2563eb; --accent-soft:#eff6ff; --accent-border:#bfdbfe; --radius:10px; --max-width:980px; }
-    [data-theme="dark"] { --bg:#0f131a; --surface:#181e29; --surface-sub:#222a38; --text:#e6ebf2; --muted:#9aa5b5; --border:#2a3444; --accent:#60a5fa; --accent-soft:rgba(96,165,250,0.14); --accent-border:rgba(96,165,250,0.35); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; transition:background-color 0.2s ease,color 0.2s ease; }
-    a { color:inherit; text-decoration:none; }
-    #site-header { min-height:65px; }
-    #site-footer { min-height:92px; }
-    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    .header-inner { max-width:var(--max-width); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    .site-title { font-weight:700; font-size:1.15rem; display:flex; align-items:center; gap:8px; }
-    .site-badge { font-size:0.72rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; border:1px solid var(--accent-border); }
-    .header-right { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-    nav { display:flex; gap:14px; font-size:0.9rem; color:var(--muted); flex-wrap:wrap; }
-    nav a:hover, nav a[aria-current="page"] { color:var(--accent); font-weight:600; }
-    .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; font-size:0.82rem; font-weight:600; color:var(--text); background:var(--surface-sub); border:1px solid var(--border); border-radius:999px; cursor:pointer; }
-    .theme-toggle:hover { border-color:var(--accent); }
-    main { max-width:var(--max-width); margin:0 auto; padding:32px 20px 64px; }
-    h1 { font-size:1.5rem; margin-bottom:12px; }
-    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
-    .toolbar input { flex:1; min-width:200px; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); }
-    .filter-btn { border:1px solid var(--border); background:var(--surface); color:var(--muted); padding:6px 12px; border-radius:999px; font-size:0.82rem; cursor:pointer; }
-    .filter-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    [data-theme="dark"] .filter-btn.active { color:#0b1120; }
-    .post-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
-    .post-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px 20px; }
-    .post-meta { display:flex; gap:10px; font-size:0.8rem; color:var(--muted); margin-bottom:6px; flex-wrap:wrap; }
-    .post-no { color:var(--accent); font-weight:700; }
-    .post-card h3 { font-size:1.05rem; margin-bottom:6px; }
-    .post-card h3 a:hover { color:var(--accent); text-decoration:underline; }
-    .post-card p { font-size:0.88rem; color:var(--muted); }
-    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 20px; text-align:center; font-size:0.82rem; color:var(--muted); }
-    .footer-links { display:flex; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-sub: #eef1f5;
+      --text: #1f242d;
+      --muted: #5c6675;
+      --border: #dfe4ec;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --radius: 10px;
+      --max-width: 980px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f131a;
+      --surface: #181e29;
+      --surface-sub: #222a38;
+      --text: #e6ebf2;
+      --muted: #9aa5b5;
+      --border: #2a3444;
+      --accent: #60a5fa;
+      --accent-hover: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #site-header { min-height: 65px; }
+    #site-footer { min-height: 92px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    .header-inner { max-width: var(--max-width); margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .site-title { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .site-badge { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-border); }
+    .header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
+    nav a:hover, nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600; color: var(--text); background: var(--surface-sub); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; }
+    .theme-toggle:hover { border-color: var(--accent); }
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--muted); }
+    .footer-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+
+    main { max-width: var(--max-width); margin: 0 auto; padding: 32px 20px 64px; }
+    .page-head { margin-bottom: 20px; }
+    .page-head h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    .page-head p { color: var(--muted); font-size: 0.94rem; }
+    .search-input {
+      width: 100%;
+      max-width: 460px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .count-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .post-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .post-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .post-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+    .post-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; color: var(--accent); }
+    .post-cat {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .post-card h2 { font-size: 1.05rem; line-height: 1.45; }
+    .post-card h2 a:hover { color: var(--accent); text-decoration: underline; }
+    .post-card p { font-size: 0.88rem; color: var(--muted); }
+    @media (max-width: 680px) { .post-list { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div id="site-header"></div>
   <main>
-    <h1>記事一覧</h1>
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="タイトル・概要で検索..." />
-      <div id="filterBar" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+    <div class="page-head">
+      <h1>記事アーカイブ</h1>
+      <p>Markdown記事（<code>posts/*.md</code>）のみを表示しています（ブログは <a href="blog.html" style="color:var(--accent);text-decoration:underline;">blog.html</a>）。</p>
     </div>
-    <div class="post-list" id="postList"></div>
+
+    <input type="search" id="searchInput" class="search-input" placeholder="記事タイトル・スラッグで検索..." />
+    <p class="count-note" id="countNote">読み込み中...</p>
+    <div class="post-list" id="articleList"></div>
   </main>
   <div id="site-footer"></div>
+
   <script src="./assets/layout.js"></script>
   <script>
-    const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    let posts = [], cat = 'all', q = '';
-    function render() {
-      const cats = ['all', ...new Set(posts.map(p => p.category).filter(Boolean))];
-      document.getElementById('filterBar').innerHTML = cats.map(c => `<button class="filter-btn ${c===cat?'active':''}" data-c="${esc(c)}">${c==='all'?'すべて':esc(c)}</button>`).join('');
-      document.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => { cat = b.dataset.c; render(); });
-      const filtered = posts.filter(p => (cat === 'all' || p.category === cat) && (!q || `${p.title} ${p.summary}`.toLowerCase().includes(q)));
-      document.getElementById('postList').innerHTML = filtered.map(p => `<article class="post-card"><div class="post-meta"><span class="post-no">No.${esc(p.id)}</span><time>${esc(p.date)}</time><span>${esc(p.category||'')}</span></div><h3><a href="post.html?id=${encodeURIComponent(p.id)}">${esc(p.title)}</a></h3><p>${esc(p.summary||'')}</p></article>`).join('') || '<p>該当する記事はありません。</p>';
-    }
-    (async () => {
-      try {
-        const res = await fetch('./data/site-data.json', { cache: 'no-store' });
-        const d = res.ok ? await res.json() : {};
-        posts = Array.isArray(d.posts) ? [...d.posts].sort((a,b) => String(b.date).localeCompare(String(a.date))) : [];
-      } catch {}
-      document.getElementById('searchInput').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
-      render();
+    (() => {
+      const esc = (v) => String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      const normalizeList = (data) => {
+        if (Array.isArray(data)) return data;
+        if (data && Array.isArray(data.posts)) return data.posts;
+        return [];
+      };
+
+      const isArticleItem = (p) => p && (p.kind === "article" || Boolean(p.file));
+
+      let allArticles = [];
+
+      function renderList() {
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const list = allArticles.filter((p) => {
+          if (!q) return true;
+          return `${p.title || ""} ${p.slug || ""} ${p.file || ""}`.toLowerCase().includes(q);
+        });
+
+        document.getElementById("countNote").textContent = `全${allArticles.length}件中 ${list.length}件を表示`;
+        const box = document.getElementById("articleList");
+        if (!list.length) {
+          box.innerHTML = '<p class="count-note">表示できる記事はありません。</p>';
+          return;
+        }
+
+        box.innerHTML = list.map((post, i) => {
+          const noStr = String(post.no || post.id || String(i + 1).padStart(3, "0"));
+          const dateStr = String(post.date || "").replaceAll("-", ".");
+          const cat = String(post.category || post.tag || "記事").trim();
+          const slug = encodeURIComponent(post.slug || post.id || String(i + 1));
+          const href = post.url || `post.html?slug=${slug}`;
+          return `
+            <article class="post-card">
+              <div class="post-meta">
+                <span class="post-no">No.${esc(noStr)}</span>
+                <time datetime="${esc(post.date || "")}">${esc(dateStr)}</time>
+                <span class="post-cat">${esc(cat)}</span>
+              </div>
+              <h2><a href="${esc(href)}">${esc(post.title || "(無題)")}</a></h2>
+              ${post.file ? `<p>${esc(post.file)}</p>` : ""}
+            </article>
+          `;
+        }).join("");
+      }
+
+      (async () => {
+        try {
+          const [blogRes, siteRes] = await Promise.all([
+            fetch("./data/blog.json", { cache: "no-store" }),
+            fetch("./data/site-data.json", { cache: "no-store" }),
+          ]);
+          const fromBlog = blogRes.ok ? normalizeList(await blogRes.json()).filter(isArticleItem) : [];
+          const siteJson = siteRes.ok ? await siteRes.json() : null;
+          const fromSite = Array.isArray(siteJson?.posts) ? siteJson.posts : [];
+          const merged = [...fromBlog, ...fromSite];
+          const seen = new Set();
+          allArticles = merged.filter((p) => {
+            const key = `${p.slug || ""}|${p.file || ""}|${p.title || ""}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+        } catch {
+          allArticles = [];
+        }
+        renderList();
+        document.getElementById("searchInput").addEventListener("input", renderList);
+      })();
     })();
   </script>
 </body>
