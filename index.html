@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>software netuki | 個人開発ログ・制作物</title>
   <meta name="description" content="software netuki の個人開発ログ・制作物まとめ・平成レトロコーナー。" />
-  <link rel="canonical" href="https://softwarenetuki.github.io/" />
+  <link rel="canonical" href="https://softwarenetuki.github.io/my_site/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="software netuki | 個人開発ログ・制作物" />
   <meta property="og:description" content="自作のWebサイト・ゲーム・ツールの公開と開発記録。" />
-  <meta property="og:url" content="https://softwarenetuki.github.io/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://softwarenetuki.github.io/my_site/" />
+  <meta property="og:image" content="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" />
   <style>
     :root {
       --bg: #f6f7f9;
@@ -552,7 +554,7 @@
           <p>個人でWebツール・ゲーム・アプリを作りながら、サーバーやセキュリティ、Linux環境などの勉強・検証ログを残しています。</p>
         </div>
         <div class="about-links" id="contact">
-          <a href="https://x.com/intent/tweet?text=software%20netuki%20%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E4%B8%AD&url=https%3A%2F%2Fsoftwarenetuki.github.io%2F&hashtags=softwarenetuki" target="_blank" rel="noopener noreferrer" class="btn">Xでシェア</a>
+          <a href="https://x.com/intent/tweet?text=software%20netuki%20%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E4%B8%AD&url=https%3A%2F%2Fsoftwarenetuki.github.io%2Fmy_site%2F&hashtags=softwarenetuki" target="_blank" rel="noopener noreferrer" class="btn">Xでシェア</a>
           <a href="banners.html" class="btn">バナー交換</a>
           <a href="archive.html" class="btn">記事一覧</a>
         </div>
@@ -810,7 +812,6 @@
           if (!alreadyCounted && method === "POST") {
             sessionStorage.setItem(SESSION_KEY, "1");
           }
-          // 新規カウント時（!alreadyCounted）のみポップアップを表示
           syncUI(count, isKiriban, "Worker共有", !alreadyCounted);
         } catch {
           counterEl.textContent = "------";
