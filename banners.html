@@ -4,484 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>バナー交換・リンク集 | software netuki</title>
-  <meta name="description" content="software netuki のバナー情報・リンクフリー案内・相互リンク・バナー交換コーナー。" />
-  <meta property="og:image" content="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" />
   <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-sub: #eef1f5;
-      --text: #1f242d;
-      --muted: #5c6675;
-      --border: #dfe4ec;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --radius: 10px;
-      --max-width: 980px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0f131a;
-      --surface: #181e29;
-      --surface-sub: #222a38;
-      --text: #e6ebf2;
-      --muted: #9aa5b5;
-      --border: #2a3444;
-      --accent: #60a5fa;
-      --accent-hover: #3b82f6;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --accent-border: rgba(96, 165, 250, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .header-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .site-title { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
-    .site-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-border);
-    }
-
-    .header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
-    nav a:hover, nav a.active { color: var(--accent); font-weight: 600; }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    main { max-width: var(--max-width); margin: 0 auto; padding: 32px 20px 64px; }
-
-    .page-head {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 24px;
-      margin-bottom: 28px;
-    }
-
-    .page-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .page-head h1 { font-size: 1.5rem; margin-bottom: 8px; }
-    .page-head p { color: var(--muted); font-size: 0.92rem; }
-
-    section { margin-bottom: 36px; }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 { font-size: 1.18rem; }
-    .section-meta { font-size: 0.82rem; color: var(--muted); }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .banner-variants {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .banner-variant {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      background: var(--surface-sub);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .banner-variant-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .banner-preview-link {
-      display: block;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .banner-preview-link img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .banner-mini-wrap {
-      display: flex;
-      align-items: center;
-      min-height: 96px;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
-
-    .info-list strong { color: var(--text); }
-    .info-list span { color: var(--muted); }
-
-    .code-box {
-      position: relative;
-      margin-top: 8px;
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 7px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .btn:hover { background: var(--surface-sub); }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    [data-theme="dark"] .btn-primary { color: #0b1120; }
-
-    .code-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .copy-msg { font-size: 0.8rem; color: var(--accent); }
-
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .link-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .link-card.placeholder {
-      border-style: dashed;
-      background: var(--surface-sub);
-      opacity: 0.9;
-    }
-
-    .link-banner-slot {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--bg);
-    }
-
-    .link-card h3 { font-size: 0.98rem; }
-    .link-card p { font-size: 0.84rem; color: var(--muted); }
-
-    .rule-list {
-      padding-left: 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 24px 20px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    :root { --bg:#f6f7f9; --surface:#fff; --surface-sub:#eef1f5; --text:#1f242d; --muted:#5c6675; --border:#dfe4ec; --accent:#2563eb; --accent-soft:#eff6ff; --accent-border:#bfdbfe; --radius:10px; --max-width:980px; }
+    [data-theme="dark"] { --bg:#0f131a; --surface:#181e29; --surface-sub:#222a38; --text:#e6ebf2; --muted:#9aa5b5; --border:#2a3444; --accent:#60a5fa; --accent-soft:rgba(96,165,250,0.14); --accent-border:rgba(96,165,250,0.35); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; transition:background-color 0.2s ease,color 0.2s ease; }
+    a { color:inherit; text-decoration:none; }
+    #site-header { min-height:65px; }
+    #site-footer { min-height:92px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .header-inner { max-width:var(--max-width); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .site-title { font-weight:700; font-size:1.15rem; display:flex; align-items:center; gap:8px; }
+    .site-badge { font-size:0.72rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; border:1px solid var(--accent-border); }
+    .header-right { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    nav { display:flex; gap:14px; font-size:0.9rem; color:var(--muted); flex-wrap:wrap; }
+    nav a:hover, nav a[aria-current="page"] { color:var(--accent); font-weight:600; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; font-size:0.82rem; font-weight:600; color:var(--text); background:var(--surface-sub); border:1px solid var(--border); border-radius:999px; cursor:pointer; }
+    .theme-toggle:hover { border-color:var(--accent); }
+    main { max-width:var(--max-width); margin:0 auto; padding:32px 20px 64px; }
+    h1 { font-size:1.5rem; margin-bottom:8px; }
+    .lead { color:var(--muted); margin-bottom:24px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px; margin-bottom:20px; }
+    .card h2 { font-size:1.15rem; margin-bottom:10px; }
+    .banner-preview { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
+    .banner-preview img { max-width:100%; height:auto; border-radius:6px; border:1px solid var(--border); }
+    textarea { width:100%; min-height:84px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-sub); color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; }
+    .btn { margin-top:10px; padding:8px 16px; border-radius:7px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-weight:600; cursor:pointer; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 20px; text-align:center; font-size:0.82rem; color:var(--muted); }
+    .footer-links { display:flex; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="site-title">software netuki <span class="site-badge">LAB</span></a>
-      <div class="header-right">
-        <nav>
-          <a href="index.html#news">ニュース</a>
-          <a href="index.html#blog">ブログ</a>
-          <a href="archive.html">記事一覧</a>
-          <a href="index.html#works">制作物</a>
-          <a href="index.html#retro-corner">レトロ</a>
-          <a href="banners.html" class="active">バナー交換</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切り替え">
-          <span id="themeIcon">🌙</span><span id="themeLabel">ダーク</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
+  <div id="site-header"></div>
   <main>
-    <div class="page-head">
-      <div class="page-label">LINK / BANNER EXCHANGE</div>
-      <h1>バナー交換・相互リンク集</h1>
-      <p>当サイト「software netuki」はリンクフリーです。用途に合わせてカード型バナーとミニバナーを使い分けてください。</p>
-    </div>
-
-    <section>
-      <div class="section-header">
-        <h2>当サイトのバナー・リンク情報</h2>
-        <div class="section-meta"><span>通常バナー / ミニバナー対応</span></div>
+    <h1>バナー交換・リンク集</h1>
+    <p class="lead">相互リンクやバナー掲載のご利用はこちらからどうぞ。</p>
+    <section class="card">
+      <h2>当サイトバナー</h2>
+      <div class="banner-preview">
+        <img src="mybanners/mybanner.jpeg" alt="software netuki バナー" onerror="this.style.display='none'" />
+        <span style="color:var(--muted);font-size:0.88rem;">URL: [https://softwarenetuki.github.io/my_site/](https://softwarenetuki.github.io/my_site/)</span>
       </div>
-      <div class="card">
-        <ul class="info-list">
-          <li><strong>サイト名：</strong><span>software netuki</span></li>
-          <li><strong>管理人：</strong><span>ねつき</span></li>
-          <li><strong>URL：</strong><span>https://softwarenetuki.github.io/my_site/</span></li>
-          <li><strong>紹介文：</strong><span>個人開発ログ・Webツール・自作ゲーム・平成レトロコーナー。</span></li>
-        </ul>
-
-        <div class="banner-variants">
-          <div class="banner-variant">
-            <span class="banner-variant-label">通常バナー（mybanners/mybanner.jpeg）</span>
-            <a href="https://softwarenetuki.github.io/my_site/" class="banner-preview-link" target="_blank" rel="noopener noreferrer">
-              <img src="./mybanners/mybanner.jpeg" alt="software netukiの個人ラボ バナー" />
-            </a>
-            <div class="code-box">&lt;a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" alt="software netukiの個人ラボ" style="max-width:100%;height:auto;" /&gt;&lt;/a&gt;</div>
-            <div class="code-actions">
-              <button type="button" class="btn btn-primary" data-copy-target="banner">通常バナーHTMLをコピー</button>
-            </div>
-          </div>
-
-          <div class="banner-variant">
-            <span class="banner-variant-label">ミニバナー（mybanners/myminibanner.jpeg）</span>
-            <div class="banner-mini-wrap">
-              <a href="https://softwarenetuki.github.io/my_site/" class="banner-preview-link" target="_blank" rel="noopener noreferrer">
-                <img src="./mybanners/myminibanner.jpeg" alt="software netukiの個人ラボ ミニバナー" />
-              </a>
-            </div>
-            <div class="code-box">&lt;a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="https://softwarenetuki.github.io/my_site/mybanners/myminibanner.jpeg" alt="software netukiの個人ラボ" style="max-width:320px;width:100%;height:auto;" /&gt;&lt;/a&gt;</div>
-            <div class="code-actions">
-              <button type="button" class="btn btn-primary" data-copy-target="mini">ミニバナーHTMLをコピー</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="code-actions">
-          <button type="button" class="btn" data-copy-target="text">テキストリンク用をコピー</button>
-          <span class="copy-msg" id="copyMsg" role="status" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-header">
-        <h2>相互リンク・バナー交換の方法</h2>
-        <div class="section-meta"><span>お気軽にどうぞ</span></div>
-      </div>
-      <div class="card">
-        <ul class="rule-list">
-          <li>当サイトへのリンクは事前連絡不要（リンクフリー）です。</li>
-          <li>相互リンク・バナー交換をご希望の方は、<strong>「サイト名」「URL」「一言紹介」「バナーURL（あれば）」</strong>を添えて、トップページの<strong>Web拍手コメント</strong>または<strong>X</strong>からご連絡ください。</li>
-          <li>公序良俗に反するサイトや、スパム・フィッシング目的のサイトはお断りする場合があります。</li>
-        </ul>
-        <div class="code-actions" style="margin-top: 14px;">
-          <a href="index.html#retro-corner" class="btn btn-primary">Web拍手から連絡する</a>
-          <a href="https://x.com/intent/tweet?text=software%20netuki%20%E3%81%A8%E3%83%90%E3%83%8A%E3%83%BC%E4%BA%A4%E6%8F%9B%E3%83%BB%E7%9B%B8%E4%BA%92%E3%83%AA%E3%83%B3%E3%82%AF%E5%B8%8C%E6%9C%9B%EF%BC%81&hashtags=softwarenetuki" target="_blank" rel="noopener noreferrer" class="btn">𝕏 で連絡する</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-header">
-        <h2>相互リンク一覧</h2>
-        <div class="section-meta"><span>バナー募集中！</span></div>
-      </div>
-      <div class="link-grid">
-        <article class="link-card placeholder">
-          <div class="link-banner-slot">YOUR BANNER</div>
-          <h3>募集中（1枠目）</h3>
-          <p>個人開発サイト・ブログ・趣味のページなど、交換していただけるサイトをお待ちしています。</p>
-        </article>
-        <article class="link-card placeholder">
-          <div class="link-banner-slot">YOUR BANNER</div>
-          <h3>募集中（2枠目）</h3>
-          <p>テキストリンクのみでもOKです。追加時はこのカードを増やして管理します。</p>
-        </article>
-      </div>
+      <textarea id="bannerCode" readonly>&lt;a href="[https://softwarenetuki.github.io/my_site/](https://softwarenetuki.github.io/my_site/)" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="[https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg](https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg)" alt="software netuki"&gt;&lt;/a&gt;</textarea>
+      <button type="button" class="btn" id="copyBannerBtn">HTMLコードをコピー</button>
     </section>
   </main>
-
-  <footer>
-    <div class="footer-links">
-      <a href="index.html">ホーム</a>
-      <a href="archive.html">記事一覧</a>
-      <a href="index.html#retro-corner">レトロコーナー</a>
-      <a href="banners.html">バナー交換・リンク集</a>
-    </div>
-    <p>&copy; 2026 software netuki</p>
-  </footer>
-
+  <div id="site-footer"></div>
+  <script src="./assets/layout.js"></script>
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-    const root = document.documentElement;
-
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        themeIcon.textContent = '☀️';
-        themeLabel.textContent = 'ライト';
-      } else {
-        root.removeAttribute('data-theme');
-        themeIcon.textContent = '🌙';
-        themeLabel.textContent = 'ダーク';
-      }
-    }
-
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
-      localStorage.setItem('theme', nextTheme);
-    });
-
-    const copyMsg = document.getElementById('copyMsg');
-
-    const COPY_SNIPPETS = {
-      banner: {
-        label: '通常バナーHTML',
-        code: '<a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"><img src="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" alt="software netukiの個人ラボ" style="max-width:100%;height:auto;" /></a>'
-      },
-      mini: {
-        label: 'ミニバナーHTML',
-        code: '<a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"><img src="https://softwarenetuki.github.io/my_site/mybanners/myminibanner.jpeg" alt="software netukiの個人ラボ" style="max-width:320px;width:100%;height:auto;" /></a>'
-      },
-      text: {
-        label: 'テキストリンク',
-        code: '<a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer">software netuki</a>'
-      }
-    };
-
-    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const item = COPY_SNIPPETS[btn.dataset.copyTarget];
-        if (!item) return;
-        try {
-          await navigator.clipboard.writeText(item.code);
-          copyMsg.textContent = `${item.label}をコピーしました！`;
-          setTimeout(() => { copyMsg.textContent = ''; }, 2000);
-        } catch {
-          window.prompt('以下をコピーしてください', item.code);
-        }
-      });
+    document.getElementById('copyBannerBtn').addEventListener('click', async (e) => {
+      const code = document.getElementById('bannerCode').value, btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(code); btn.textContent = 'コピー済み'; setTimeout(() => { btn.textContent = 'HTMLコードをコピー'; }, 1500); }
+      catch { window.prompt('以下をコピーしてください', code); }
     });
   </script>
 </body>

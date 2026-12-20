@@ -5,116 +5,86 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>記事詳細 | software netuki</title>
   <style>
-    :root { --bg: #f6f7f9; --surface: #ffffff; --surface-sub: #eef1f5; --text: #1f242d; --muted: #5c6675; --border: #dfe4ec; --accent: #2563eb; --radius: 10px; }
-    [data-theme="dark"] { --bg: #0f131a; --surface: #181e29; --surface-sub: #222a38; --text: #e6ebf2; --muted: #9aa5b5; --border: #2a3444; --accent: #60a5fa; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); padding: 32px 20px 64px; line-height: 1.8; }
-    article { max-width: 760px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
-    .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 0.9rem; flex-wrap: wrap; }
-    .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
-    .cat { background: var(--surface-sub); color: var(--text); padding: 1px 8px; border-radius: 4px; font-size: 0.78rem; }
-    h1 { font-size: 1.55rem; line-height: 1.4; margin-bottom: 20px; }
-    .markdown-body h2 { font-size: 1.2rem; margin: 26px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
-    .markdown-body h3 { font-size: 1.05rem; margin: 20px 0 8px; }
-    .markdown-body p { margin-bottom: 14px; }
-    .markdown-body ul, .markdown-body ol { margin: 0 0 16px 1.4em; }
-    .markdown-body blockquote { border-left: 3px solid var(--accent); background: var(--surface-sub); padding: 10px 14px; margin: 16px 0; color: var(--muted); border-radius: 0 6px 6px 0; }
-    .markdown-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-sub); padding: 2px 5px; border-radius: 4px; }
-    .markdown-body pre { background: var(--surface-sub); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; margin: 16px 0; }
-    .markdown-body pre code { background: none; padding: 0; }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .theme-toggle { padding: 4px 10px; font-size: 0.8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text); cursor: pointer; }
-    .share-bar { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .share-btn { display: inline-block; padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text); font-size: 0.86rem; }
-    .notice { font-size: 0.8rem; color: var(--muted); margin-top: 16px; }
+    :root { --bg:#f6f7f9; --surface:#fff; --surface-sub:#eef1f5; --text:#1f242d; --muted:#5c6675; --border:#dfe4ec; --accent:#2563eb; --accent-soft:#eff6ff; --accent-border:#bfdbfe; --radius:10px; --max-width:980px; }
+    [data-theme="dark"] { --bg:#0f131a; --surface:#181e29; --surface-sub:#222a38; --text:#e6ebf2; --muted:#9aa5b5; --border:#2a3444; --accent:#60a5fa; --accent-soft:rgba(96,165,250,0.14); --accent-border:rgba(96,165,250,0.35); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; transition:background-color 0.2s ease,color 0.2s ease; }
+    a { color:inherit; text-decoration:none; }
+    #site-header { min-height:65px; }
+    #site-footer { min-height:92px; }
+    header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .header-inner { max-width:var(--max-width); margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .site-title { font-weight:700; font-size:1.15rem; display:flex; align-items:center; gap:8px; }
+    .site-badge { font-size:0.72rem; font-weight:600; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:999px; border:1px solid var(--accent-border); }
+    .header-right { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    nav { display:flex; gap:14px; font-size:0.9rem; color:var(--muted); flex-wrap:wrap; }
+    nav a:hover, nav a[aria-current="page"] { color:var(--accent); font-weight:600; }
+    .theme-toggle { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; font-size:0.82rem; font-weight:600; color:var(--text); background:var(--surface-sub); border:1px solid var(--border); border-radius:999px; cursor:pointer; }
+    .theme-toggle:hover { border-color:var(--accent); }
+    main { max-width:var(--max-width); margin:0 auto; padding:32px 20px 64px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px; }
+    .meta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:0.85rem; color:var(--muted); margin-bottom:12px; }
+    .badge { background:var(--surface-sub); padding:2px 8px; border-radius:4px; color:var(--accent); font-weight:600; }
+    h1 { font-size:1.55rem; line-height:1.4; margin-bottom:20px; }
+    .body p { margin-bottom:14px; white-space:pre-wrap; }
+    .body h2 { font-size:1.2rem; margin:24px 0 10px; border-bottom:1px solid var(--border); padding-bottom:4px; }
+    .body pre { background:var(--surface-sub); padding:14px; border-radius:8px; overflow-x:auto; margin-bottom:14px; font-size:0.88rem; }
+    .back-row { margin-top:24px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:8px 16px; border-radius:7px; border:1px solid var(--border); background:var(--surface); font-size:0.9rem; font-weight:600; }
+    .btn:hover { border-color:var(--accent); color:var(--accent); }
+    footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 20px; text-align:center; font-size:0.82rem; color:var(--muted); }
+    .footer-links { display:flex; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.4/marked.min.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.2/dist/purify.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <article id="article">
-    <div class="top-nav">
-      <div><a href="index.html">← ホーム</a> / <a href="archive.html">記事一覧</a></div>
-      <button class="theme-toggle" id="themeToggle" type="button">テーマ切替</button>
-    </div>
-    <p id="loading">読み込み中...</p>
-  </article>
-
+  <div id="site-header"></div>
+  <main>
+    <article>
+      <div class="meta" id="meta">読み込み中...</div>
+      <h1 id="title">読み込み中...</h1>
+      <div class="body" id="body"></div>
+      <div class="back-row">
+        <a href="archive.html" class="btn">← 記事一覧へ</a>
+        <a href="blog.html" class="btn">ブログ一覧へ</a>
+        <a href="index.html" class="btn">ホームへ</a>
+      </div>
+    </article>
+  </main>
+  <div id="site-footer"></div>
+  <script src="./assets/layout.js"></script>
   <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    function applyTheme(theme) {
-      if (theme === 'dark') { root.setAttribute('data-theme', 'dark'); themeToggle.textContent = '☀️ ライト'; }
-      else { root.removeAttribute('data-theme'); themeToggle.textContent = '🌙 ダーク'; }
+    const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    function parseFrontmatter(raw) {
+      const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+      if (!m) return { meta: {}, body: raw };
+      const meta = {};
+      m[1].split(/\r?\n/).forEach(line => { const idx = line.indexOf(':'); if (idx > 0) meta[line.slice(0, idx).trim()] = line.slice(idx + 1).trim().replace(/^"|"$/g, ''); });
+      return { meta, body: m[2] };
     }
-    const initialTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(initialTheme);
-    themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next); localStorage.setItem('theme', next);
-    });
-
-    function isSafeMarkdownPath(path) {
-      return typeof path === 'string' && /^\.\/posts\/[a-zA-Z0-9_-]+\.md$/.test(path);
+    function renderMarkdownLite(md) {
+      return md.trim().split(/\n{2,}/).map(block => {
+        if (block.startsWith('```')) return `<pre>${esc(block.replace(/^```[^\n]*\n?|\n?```$/g, ''))}</pre>`;
+        if (block.startsWith('## ')) return `<h2>${esc(block.slice(3))}</h2>`;
+        return `<p>${esc(block)}</p>`;
+      }).join('');
     }
-
-    function buildXIntentUrl({ text, url, hashtags = [] }) {
-      const params = new URLSearchParams();
-      if (text) params.set('text', text);
-      if (url) params.set('url', url);
-      if (hashtags.length > 0) params.set('hashtags', hashtags.map(h => h.replace(/^#/, '')).join(','));
-      return `https://x.com/intent/tweet?${params.toString()}`;
-    }
-
     (async () => {
-      const id = new URLSearchParams(location.search).get('id');
-      const articleEl = document.getElementById('article');
+      const params = new URLSearchParams(location.search), kind = params.get('kind') || 'posts', id = params.get('id') || params.get('slug') || '';
+      let item = null;
       try {
-        const res = await fetch('./data/site-data.json', { cache: 'no-store' });
-        const data = await res.json();
-        const post = (data.posts || []).find(p => p.id === id);
-        if (!post) { document.getElementById('loading').textContent = '記事が見つかりませんでした。'; return; }
-        document.title = `${post.title} | software netuki`;
-
-        const meta = document.createElement('div');
-        meta.className = 'meta';
-        meta.innerHTML = `<span>No.${post.id}</span><time datetime="${post.date}">${post.date}</time><span class="cat">${post.category}</span>`;
-
-        const h1 = document.createElement('h1');
-        h1.textContent = post.title;
-
-        const bodyNode = document.createElement('div');
-        bodyNode.className = 'markdown-body';
-        let sourceLabel = 'JSONフォールバック本文を表示中';
-
-        if (isSafeMarkdownPath(post.markdown)) {
-          const mdRes = await fetch(post.markdown, { cache: 'no-store' });
-          if (mdRes.ok) {
-            const mdText = await mdRes.text();
-            const rawHtml = window.marked ? window.marked.parse(mdText, { mangle: false, headerIds: false }) : mdText;
-            bodyNode.innerHTML = window.DOMPurify ? window.DOMPurify.sanitize(rawHtml, { USE_PROFILES: { html: true } }) : '';
-            sourceLabel = `本文ソース: ${post.markdown}`;
-          }
-        }
-        if (!bodyNode.innerHTML) {
-          (post.body || [post.summary]).forEach(text => { const p = document.createElement('p'); p.textContent = text; bodyNode.appendChild(p); });
-        }
-
-        const shareUrl = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href : '';
-        const xUrl = buildXIntentUrl({ text: `${post.title} | software netuki`, url: shareUrl, hashtags: ['softwarenetuki', post.category] });
-        const shareBar = document.createElement('div');
-        shareBar.className = 'share-bar';
-        shareBar.innerHTML = `<a class="share-btn" href="${xUrl}" target="_blank" rel="noopener noreferrer">Xでこの記事をシェア</a>`;
-
-        const notice = document.createElement('p');
-        notice.className = 'notice';
-        notice.textContent = sourceLabel;
-
-        document.getElementById('loading').remove();
-        articleEl.append(meta, h1, bodyNode, shareBar, notice);
-      } catch {
-        document.getElementById('loading').textContent = '記事データの読み込みに失敗しました。';
-      }
+        if (kind === 'blog') { const r = await fetch('./data/blog.json', { cache: 'no-store' }); const list = r.ok ? await r.json() : []; item = (Array.isArray(list) ? list : []).find(x => (x.slug || x.id) === id) || null; }
+        else { const r = await fetch('./data/site-data.json', { cache: 'no-store' }); const d = r.ok ? await r.json() : {}; item = (d.posts || []).find(x => String(x.id) === String(id)) || null; }
+      } catch {}
+      let mdText = '';
+      if (id) { try { const mdRes = await fetch(`./posts/${encodeURIComponent(id)}.md`, { cache: 'no-store' }); if (mdRes.ok) mdText = await mdRes.text(); } catch {} }
+      const parsed = parseFrontmatter(mdText);
+      const title = parsed.meta.title || item?.title || '記事が見つかりません';
+      const dateStr = parsed.meta.date || item?.date || '';
+      const category = parsed.meta.category || item?.category || '';
+      document.title = `${title} | software netuki`;
+      document.getElementById('title').textContent = title;
+      document.getElementById('meta').innerHTML = `${id ? `<span class="badge">No.${esc(id)}</span>` : ''}${dateStr ? `<time>${esc(dateStr)}</time>` : ''}${category ? `<span>${esc(category)}</span>` : ''}`;
+      document.getElementById('body').innerHTML = parsed.body.trim() ? renderMarkdownLite(parsed.body) : `<p>${esc(item?.summary || '本文ファイルが見つかりませんでした。')}</p>`;
     })();
   </script>
 </body>
