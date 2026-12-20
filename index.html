@@ -3,863 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>software netuki | 個人開発ログ・制作物</title>
-  <meta name="description" content="software netuki の個人開発ログ・制作物まとめ・平成レトロコーナー。" />
-  <link rel="canonical" href="https://softwarenetuki.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="software netuki | 個人開発ログ・制作物" />
-  <meta property="og:description" content="自作のWebサイト・ゲーム・ツールの公開と開発記録。" />
-  <meta property="og:url" content="https://softwarenetuki.github.io/" />
-  <meta name="twitter:card" content="summary" />
+  <title>software netuki | ポートフォリオ</title>
+  <meta name="description" content="software netuki の個人サイト。アクセスカウンター、キリ番演出、Web拍手に対応。" />
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-sub: #eef1f5;
-      --text: #1f242d;
-      --muted: #5c6675;
-      --border: #dfe4ec;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --thumb-bg: #e5eaf1;
-      --news-release-bg: #e0f2fe;
-      --news-release-text: #0369a1;
-      --news-update-bg: #dcfce7;
-      --news-update-text: #15803d;
-      --radius: 10px;
-      --max-width: 980px;
+      --bg: #111622;
+      --surface: #1a2234;
+      --fg: #f3f6fc;
+      --muted: #b5c0d6;
+      --accent: #63b3ed;
+      --border: #2f3d5c;
     }
 
-    [data-theme="dark"] {
-      --bg: #0f131a;
-      --surface: #181e29;
-      --surface-sub: #222a38;
-      --text: #e6ebf2;
-      --muted: #9aa5b5;
-      --border: #2a3444;
-      --accent: #60a5fa;
-      --accent-hover: #3b82f6;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --accent-border: rgba(96, 165, 250, 0.35);
-      --thumb-bg: #202836;
-      --news-release-bg: rgba(56, 189, 248, 0.16);
-      --news-release-text: #7dd3fc;
-      --news-update-bg: rgba(74, 222, 128, 0.16);
-      --news-update-text: #86efac;
+    * {
+      box-sizing: border-box;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
     }
 
-    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      margin-bottom: 24px;
     }
 
-    .header-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
     }
 
-    .site-title { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
-
-    .site-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--accent-border);
+    .lead {
+      margin: 0;
+      color: var(--muted);
     }
 
-    .header-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    nav { display: flex; gap: 16px; font-size: 0.92rem; color: var(--muted); }
-    nav a:hover { color: var(--accent); }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .theme-toggle:hover { border-color: var(--accent); }
-
-    main { max-width: var(--max-width); margin: 0 auto; padding: 32px 20px 64px; }
-
-    .hero {
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px 28px;
-      margin-bottom: 36px;
-    }
-
-    .hero-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .hero h1 { font-size: 1.65rem; line-height: 1.4; margin-bottom: 12px; }
-    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 720px; }
-    .hero-points { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; list-style: none; }
-    .hero-points li { font-size: 0.82rem; background: var(--surface-sub); padding: 4px 10px; border-radius: 6px; }
-    .hero-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-block;
-      padding: 9px 18px;
-      border-radius: 7px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .btn:hover { background: var(--surface-sub); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    [data-theme="dark"] .btn-primary { color: #0b1120; }
-
-    section { margin-bottom: 44px; }
-
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 8px;
+      border-radius: 12px;
+      padding: 18px;
       margin-bottom: 18px;
-      gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .section-header h2 { font-size: 1.22rem; }
-    .section-meta { display: flex; align-items: center; gap: 14px; font-size: 0.82rem; color: var(--muted); }
-    .section-meta a { color: var(--accent); font-weight: 600; }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: baseline;
+    }
 
-    .news-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 20px; }
-    .news-list { list-style: none; }
-    .news-item { display: grid; grid-template-columns: 92px 64px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-    .news-item:last-child { border-bottom: none; }
-    .news-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; color: var(--muted); }
-    .news-tag { display: inline-block; text-align: center; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-    .news-tag.release { background: var(--news-release-bg); color: var(--news-release-text); }
-    .news-tag.update { background: var(--news-update-bg); color: var(--news-update-text); }
-    .news-text a:hover { color: var(--accent); text-decoration: underline; }
+    .stat-item {
+      flex: 1 1 200px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.22);
+    }
 
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .filter-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
-    .filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="dark"] .filter-btn.active, [data-theme="dark"] .filter-btn:hover { color: #0b1120; }
+    .stat-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-    .post-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .post-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .post-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .post-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
-    .post-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; color: var(--accent); }
-    .post-cat { background: var(--surface-sub); color: var(--text); padding: 1px 8px; border-radius: 4px; font-size: 0.75rem; }
-    .post-card h3 { font-size: 1.02rem; margin-bottom: 6px; line-height: 1.45; }
-    .post-card p { font-size: 0.88rem; color: var(--muted); }
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
 
-    .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-    .work-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .work-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .work-thumb { height: 136px; background: var(--thumb-bg); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; border-bottom: 1px solid var(--border); }
-    .work-body { padding: 16px 18px; display: flex; flex-direction: column; flex-grow: 1; }
-    .work-type { font-size: 0.74rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
-    .work-body h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .work-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
-    .work-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .work-tags span { font-size: 0.72rem; background: var(--surface-sub); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
-    .work-link { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
-
-    /* 平成レトロ・コーナー */
-    .retro-marquee { background: var(--surface-sub); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; padding: 8px 0; margin-bottom: 16px; }
-    .retro-marquee-track { display: flex; width: max-content; gap: 48px; white-space: nowrap; font-size: 0.86rem; font-weight: 600; color: var(--accent); animation: retro-scroll 18s linear infinite; }
-    .retro-marquee:hover .retro-marquee-track { animation-play-state: paused; }
-    @keyframes retro-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) { .retro-marquee-track { animation: none; } }
-
-    .retro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .retro-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
-    .retro-card.is-kiriban { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
-    .retro-title { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
-    .counter-lead { font-size: 0.86rem; color: var(--muted); }
-
-    .counter-box {
+    .clap-form {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 12px;
-      margin: 8px 0;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 8px;
-      border: 2px solid var(--border);
-      background: #0b1120;
-      color: #38bdf8;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .counter-box span { font-size: 0.72rem; letter-spacing: 0.16em; color: #94a3b8; }
-    .counter-box output { font-size: 1.65rem; font-weight: 800; letter-spacing: 0.14em; }
-
-    #kiriban-banner {
-      margin-top: 2px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #0b1120;
-      background: #fbbf24;
-      animation: kiriban-pop 0.45s ease-out;
-    }
-
-    .kiriban-badge { font-size: 0.8rem; background: var(--surface-sub); border-radius: 6px; padding: 6px 10px; margin: 10px 0; }
-    .kiriban-share { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    #kiribanTweetBtn.is-highlighted {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      border-color: #f59e0b;
-      color: #ffffff;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
-      animation: kiriban-pulse 1.5s ease-in-out infinite;
-    }
-
-    @keyframes kiriban-pop { 0% { transform: scale(0.96); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    @keyframes kiriban-pulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-    @media (prefers-reduced-motion: reduce) {
-      #kiriban-banner,
-      #kiribanTweetBtn.is-highlighted { animation: none; }
-    }
-
-    .retro-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
-    .clap-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .clap-count { font-size: 0.86rem; color: var(--muted); }
-    .clap-form { display: flex; gap: 8px; margin-bottom: 10px; }
-    .clap-form input { flex: 1; min-width: 0; padding: 7px 10px; font-size: 0.84rem; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-sub); color: var(--text); }
-    .clap-feedback {
-      margin-bottom: 10px;
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      background: var(--surface-sub);
       border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 15px;
     }
-    .clap-feedback.is-error {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.14);
+
+    button {
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #0b1220;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
     }
-    .clap-log { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 110px; overflow-y: auto; font-size: 0.8rem; color: var(--muted); }
-    .clap-log li { background: var(--surface-sub); padding: 5px 8px; border-radius: 6px; }
 
-    .construction-banner { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; border: 2px dashed #eab308; background: rgba(234, 179, 8, 0.12); margin-bottom: 12px; }
-    .construction-stripe { font-size: 1.6rem; animation: retro-blink 1.4s steps(2, start) infinite; }
-    @keyframes retro-blink { 50% { opacity: 0.35; } }
-    .construction-banner p { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
-    .construction-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .construction-tags span { font-size: 0.75rem; background: var(--surface-sub); padding: 3px 8px; border-radius: 5px; color: var(--muted); }
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
-    .retro-btn { padding: 7px 14px; font-size: 0.84rem; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .feedback {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
 
-    .about-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
-    .about-box p { font-size: 0.92rem; color: var(--muted); margin-top: 6px; }
-    .about-links { display: flex; flex-direction: column; gap: 8px; min-width: 150px; }
+    .kiriban-modal[hidden] {
+      display: none;
+    }
 
-    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 24px 20px; text-align: center; font-size: 0.82rem; color: var(--muted); }
-    .footer-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
-    .status-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    .kiriban-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
 
-    @media (max-width: 680px) {
-      .post-list { grid-template-columns: 1fr; }
-      .news-item { grid-template-columns: auto auto; gap: 6px 10px; }
-      .news-text { grid-column: 1 / -1; }
-      .about-box { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.4rem; }
+    .kiriban-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+    }
+
+    .kiriban-card {
+      position: relative;
+      width: min(100%, 420px);
+      padding: 24px 20px;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--fg);
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .kiriban-badge {
+      margin: 0 0 6px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .kiriban-title {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .kiriban-message {
+      margin: 0 0 18px;
+    }
+
+    .kiriban-close {
+      min-width: 120px;
+      background: transparent;
+      color: var(--fg);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="site-title">software netuki <span class="site-badge">LAB</span></a>
-      <div class="header-right">
-        <nav>
-          <a href="#news">ニュース</a>
-          <a href="#blog">ブログ</a>
-          <a href="archive.html">記事一覧</a>
-          <a href="#works">制作物</a>
-          <a href="#retro-corner">レトロ</a>
-        </nav>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="テーマ切り替え">
-          <span id="themeIcon">🌙</span><span id="themeLabel">ダーク</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <main class="container">
+    <header>
+      <h1>software netuki</h1>
+      <p class="lead">個人開発・ツール・実験ログの置き場</p>
+    </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-label">Personal Lab / Dev Log &amp; Works</div>
-      <h1>作ったものと、試して学んだことの記録。</h1>
-      <p>自作のWebサイト・ゲーム・ツールの公開と、開発や検証の過程でつまずいたポイント・気づきを書き残す個人ラボです。</p>
-      <ul class="hero-points">
-        <li>Webサイト・ツール開発</li>
-        <li>自作ゲーム制作</li>
-        <li>Linux・ネットワーク・検証メモ</li>
-      </ul>
-      <div class="hero-actions">
-        <a href="#blog" class="btn btn-primary">記事を読む</a>
-        <a href="archive.html" class="btn">過去記事一覧へ</a>
-        <a href="#works" class="btn">制作物を見る</a>
-      </div>
-    </section>
-
-    <section id="news">
-      <div class="section-header">
-        <h2>ニュース・更新情報</h2>
-        <div class="section-meta"><span>data/site-data.json から自動反映</span></div>
-      </div>
-      <div class="news-box">
-        <ul class="news-list" id="newsList"></ul>
-      </div>
-    </section>
-
-    <section id="blog">
-      <div class="section-header">
-        <h2>最新の記事（4件）</h2>
-        <div class="section-meta">
-          <span>カテゴリーで絞り込みできます</span>
-          <a href="archive.html">すべて見る →</a>
+    <section class="panel" aria-label="カウンター">
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-label">累計アクセス</span>
+          <span id="accessCount" class="stat-value">-</span>
         </div>
-      </div>
-      <div class="filter-bar" id="filterBar" role="group" aria-label="カテゴリー絞り込み"></div>
-      <div class="post-list" id="postList"></div>
-      <p class="status-note" id="dataStatus"></p>
-    </section>
-
-    <section id="works">
-      <div class="section-header">
-        <h2>制作物（サイト・ゲーム・ツール）</h2>
-        <div class="section-meta"><span>公開中・開発中のプロジェクト</span></div>
-      </div>
-      <div class="works-grid" id="worksGrid"></div>
-    </section>
-
-    <section id="retro-corner">
-      <div class="section-header">
-        <h2>平成レトロ・コーナー</h2>
-        <div class="section-meta"><span>Worker共有カウンター＋共有拍手</span></div>
-      </div>
-
-      <div class="retro-marquee" aria-label="流れるお知らせ">
-        <div class="retro-marquee-track">
-          <span>★ ようこそ software netuki へ！ ★ キリ番を踏んだらXで報告してね ★ Web拍手＆ひとこと歓迎 ★ 工事中ページも順次オープン予定 ★</span>
-          <span aria-hidden="true">★ ようこそ software netuki へ！ ★ キリ番を踏んだらXで報告してね ★ Web拍手＆ひとこと歓迎 ★ 工事中ページも順次オープン予定 ★</span>
-        </div>
-      </div>
-
-      <div class="retro-grid">
-        <div class="retro-card" id="counterCard">
-          <div class="retro-title">ACCESS COUNTER</div>
-          <p class="counter-lead">あなたは</p>
-          <div class="counter-box">
-            <span>ACCESS</span>
-            <output id="counter">------</output>
-            <p id="kiriban-banner" hidden>キリ番達成！</p>
-          </div>
-          <p class="counter-lead">人目の訪問者です</p>
-          <div class="kiriban-badge" id="kiribanStatus">Worker接続を確認中...</div>
-          <div class="kiriban-share">
-            <button type="button" class="btn retro-btn" id="kiribanTweetBtn">Xで報告する</button>
-            <button type="button" class="btn retro-btn" id="kiribanCopyBtn">報告文をコピー</button>
-          </div>
-          <button type="button" class="btn retro-btn" id="counterPlusBtn" style="margin-top: 8px;">+1 進める（ローカルテスト）</button>
-        </div>
-
-        <div class="retro-card" id="clapCard">
-          <div class="retro-title">WEB CLAP / 拍手</div>
-          <p class="retro-desc">ログイン不要で拍手や応援コメントを送れます（管理人へ通知されます）。</p>
-          <div class="clap-row">
-            <button type="button" class="btn btn-primary retro-btn" id="clapBtn">👏 拍手する</button>
-            <span class="clap-count">累計: <strong id="clapCount">0</strong> 回</span>
-          </div>
-          <form id="clapForm" class="clap-form">
-            <label for="clapMsg" class="sr-only">一言メッセージ</label>
-            <input type="text" id="clapMsg" maxlength="120" placeholder="一言メッセージ（120文字まで・任意）" />
-            <button type="submit" class="btn retro-btn" id="clapSubmitBtn">残す</button>
-          </form>
-          <p class="clap-feedback" id="clapFeedback" role="status" aria-live="polite" hidden></p>
-          <ul class="clap-log" id="clapLog"></ul>
-        </div>
-
-        <div class="retro-card">
-          <div class="construction-banner" role="status">
-            <span class="construction-stripe" aria-hidden="true">🚧</span>
-            <div>
-              <strong>UNDER CONSTRUCTION</strong>
-              <p>「裏ページ・リンク集・自作ゲーム体験版」は現在工事中です！</p>
-            </div>
-          </div>
-          <div class="construction-tags">
-            <span>リンク集（準備中）</span>
-            <span>キリ番報告所（準備中）</span>
-            <span>ミニゲーム試作（調整中）</span>
-          </div>
+        <div class="stat-item">
+          <span class="stat-label">累計Web拍手</span>
+          <span id="clapCount" class="stat-value">-</span>
         </div>
       </div>
     </section>
 
-    <section id="about">
-      <div class="section-header"><h2>プロフィール</h2></div>
-      <div class="about-box">
-        <div>
-          <h3>ねつき（software netuki）</h3>
-          <p>個人でWebツール・ゲーム・アプリを作りながら、サーバーやセキュリティ、Linux環境などの勉強・検証ログを残しています。</p>
-        </div>
-        <div class="about-links" id="contact">
-          <a href="https://x.com/intent/tweet?text=software%20netuki%20%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E4%B8%AD&url=https%3A%2F%2Fsoftwarenetuki.github.io%2F&hashtags=softwarenetuki" target="_blank" rel="noopener noreferrer" class="btn">Xでシェア</a>
-          <a href="archive.html" class="btn">記事一覧</a>
-        </div>
-      </div>
+    <section class="panel" aria-label="Web拍手">
+      <h2>Web拍手を送る</h2>
+      <form id="clapForm" class="clap-form">
+        <input
+          id="clapMessage"
+          type="text"
+          maxlength="120"
+          placeholder="一言コメント（任意・120文字まで）"
+        />
+        <button id="clapButton" type="submit">👏 拍手を送る</button>
+      </form>
+      <p id="clapFeedback" class="feedback" role="status" aria-live="polite"></p>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-links">
-      <a href="index.html">ホーム</a>
-      <a href="archive.html">記事一覧</a>
-      <a href="#retro-corner">レトロコーナー</a>
+  <div id="kiribanModal" class="kiriban-modal" role="dialog" aria-modal="true" aria-labelledby="kiribanTitle" hidden>
+    <div class="kiriban-backdrop" data-kiriban-close></div>
+    <div class="kiriban-card">
+      <p class="kiriban-badge">KIRIBAN ACHIEVED!</p>
+      <h2 id="kiribanTitle" class="kiriban-title">キリ番達成！</h2>
+      <p id="kiribanMessage" class="kiriban-message">
+        アクセスカウンターが <strong id="kiribanCount">0</strong> に到達しました。
+      </p>
+      <button type="button" class="kiriban-close" data-kiriban-close>閉じる</button>
     </div>
-    <p>&copy; 2026 software netuki</p>
-  </footer>
+  </div>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-    const root = document.documentElement;
+    const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
+    const COOLDOWN_SECONDS = 60;
+    const COOLDOWN_STORAGE_KEY = "kiriban_clap_cd_until_v1";
+    const KIRIBAN_STORAGE_PREFIX = "kiriban_seen_v1_";
+    const SESSION_HIT_KEY = "kiriban_hit_sent_v1";
 
-    function applyTheme(theme) {
-      if (theme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        themeIcon.textContent = '☀️';
-        themeLabel.textContent = 'ライト';
+    const THANKS_MESSAGES = [
+      "拍手ありがとうございます！とても励みになります。",
+      "ぽちっとありがとうございます！次の制作も進めます。",
+      "温かい応援ありがとうございます。またいつでもどうぞ！"
+    ];
+
+    const accessEl = document.getElementById("accessCount");
+    const clapEl = document.getElementById("clapCount");
+    const clapForm = document.getElementById("clapForm");
+    const clapInput = document.getElementById("clapMessage");
+    const clapButton = document.getElementById("clapButton");
+    const clapFeedback = document.getElementById("clapFeedback");
+
+    let cooldownTimer = null;
+
+    function showKiribanPopup(count) {
+      const modal = document.getElementById("kiribanModal");
+      const countEl = document.getElementById("kiribanCount");
+      if (!modal || !countEl) return;
+      countEl.textContent = String(count);
+      modal.hidden = false;
+    }
+
+    function hideKiribanPopup() {
+      const modal = document.getElementById("kiribanModal");
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    function maybeShowKiriban(count, isKiriban) {
+      if (!isKiriban || !Number.isFinite(count)) return;
+      const key = `${KIRIBAN_STORAGE_PREFIX}${count}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      showKiribanPopup(count);
+    }
+
+    function getRemainingCooldownSeconds() {
+      const until = Number(localStorage.getItem(COOLDOWN_STORAGE_KEY) || "0");
+      const diffMs = until - Date.now();
+      return diffMs > 0 ? Math.ceil(diffMs / 1000) : 0;
+    }
+
+    function startCooldown(seconds = COOLDOWN_SECONDS) {
+      const until = Date.now() + seconds * 1000;
+      localStorage.setItem(COOLDOWN_STORAGE_KEY, String(until));
+      updateCooldownUi();
+    }
+
+    function updateCooldownUi() {
+      const remaining = getRemainingCooldownSeconds();
+      if (remaining > 0) {
+        clapButton.disabled = true;
+        clapButton.textContent = `👏 拍手を送る（あと ${remaining} 秒）`;
+        if (!cooldownTimer) {
+          cooldownTimer = setInterval(updateCooldownUi, 1000);
+        }
       } else {
-        root.removeAttribute('data-theme');
-        themeIcon.textContent = '🌙';
-        themeLabel.textContent = 'ダーク';
+        clapButton.disabled = false;
+        clapButton.textContent = "👏 拍手を送る";
+        localStorage.removeItem(COOLDOWN_STORAGE_KEY);
+        if (cooldownTimer) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+        }
       }
     }
 
-    const savedTheme = localStorage.getItem('theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
-
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
-      localStorage.setItem('theme', nextTheme);
-    });
-
-    const FALLBACK_DATA = {
-      news: [{ date: "2026.12.19", type: "release", label: "公開", text: "個人サイト「software netuki」を公開しました。", url: "#blog" }],
-      posts: [{ id: "004", date: "2026-12-19", category: "開発記", title: "ニュース・4件ブログ・Markdown・レトロコーナーを統合した記録", summary: "フォールバック表示中です。" }],
-      works: [{ thumb: "SITE / FREE PASS NAVI", type: "Webサイト", title: "フリー切符ナビ", description: "目的地や旅行テーマから鉄道フリー切符を探せる診断ガイド。", tags: ["HTML / CSS / JS"], url: "https://softwarenetuki.github.io/freepass_navi/", linkLabel: "サイトを見る →", external: true }]
-    };
-
-    let currentPosts = [];
-    let currentFilter = 'all';
-
-    function renderNews(news) {
-      const el = document.getElementById('newsList');
-      el.innerHTML = news.map(item => `
-        <li class="news-item">
-          <span class="news-date">${item.date}</span>
-          <span class="news-tag ${item.type === 'release' ? 'release' : 'update'}">${item.label}</span>
-          <span class="news-text"><a href="${item.url}" ${item.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${item.text}</a></span>
-        </li>
-      `).join('');
-    }
-
-    function renderFilters(posts) {
-      const categories = ['all', ...new Set(posts.map(p => p.category))];
-      const bar = document.getElementById('filterBar');
-      bar.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${cat === currentFilter ? 'active' : ''}" data-filter="${cat}">
-          ${cat === 'all' ? 'すべて' : cat}
-        </button>
-      `).join('');
-      bar.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentFilter = btn.dataset.filter;
-          renderFilters(currentPosts);
-          renderPosts();
-        });
-      });
-    }
-
-    function renderPosts() {
-      const sorted = [...currentPosts].sort((a, b) => b.date.localeCompare(a.date));
-      const filtered = currentFilter === 'all' ? sorted : sorted.filter(p => p.category === currentFilter);
-      const latestFour = filtered.slice(0, 4);
-      document.getElementById('postList').innerHTML = latestFour.map(post => `
-        <article class="post-card">
-          <div class="post-meta">
-            <span class="post-no">No.${post.id}</span>
-            <time datetime="${post.date}">${post.date.replaceAll('-', '.')}</time>
-            <span class="post-cat">${post.category}</span>
-          </div>
-          <h3><a href="post.html?id=${encodeURIComponent(post.id)}">${post.title}</a></h3>
-          <p>${post.summary}</p>
-        </article>
-      `).join('');
-    }
-
-    function renderWorks(works) {
-      document.getElementById('worksGrid').innerHTML = works.map(work => `
-        <article class="work-card">
-          <div class="work-thumb">${work.thumb}</div>
-          <div class="work-body">
-            <div class="work-type">${work.type}</div>
-            <h3>${work.title}</h3>
-            <p>${work.description}</p>
-            <div class="work-tags">${work.tags.map(t => `<span>${t}</span>`).join('')}</div>
-            <a href="${work.url}" ${work.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="work-link">${work.linkLabel}</a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    (async () => {
-      const statusEl = document.getElementById('dataStatus');
+    async function loadInitialCounts() {
       try {
-        const res = await fetch('./data/site-data.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        currentPosts = data.posts || [];
-        renderNews(data.news || []);
-        renderFilters(currentPosts);
-        renderPosts();
-        renderWorks(data.works || []);
-        statusEl.textContent = '表示データ: data/site-data.json（最新4件を表示中）';
-      } catch {
-        currentPosts = FALLBACK_DATA.posts;
-        renderNews(FALLBACK_DATA.news);
-        renderFilters(currentPosts);
-        renderPosts();
-        renderWorks(FALLBACK_DATA.works);
-        statusEl.textContent = 'ローカル直開きのためフォールバック表示中です。';
-      }
-    })();
+        const [countRes, clapRes] = await Promise.all([
+          fetch(`${API_BASE}/count`, { cache: "no-store" }),
+          fetch(`${API_BASE}/clap`, { cache: "no-store" })
+        ]);
 
-    // Cloudflare Worker カウンター＋キリ番
-    (() => {
-      const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
-      const SESSION_KEY = "kiriban_counted";
-      const FALLBACK_COUNTER_KEY = "retro_access_count_v1";
-      const KIRIBAN_LIST = [77, 100, 222, 333, 500, 777, 1000, 7777, 10000];
-
-      const cardEl = document.getElementById("counterCard");
-      const counterEl = document.getElementById("counter");
-      const bannerEl = document.getElementById("kiriban-banner");
-      const statusEl = document.getElementById("kiribanStatus");
-      const tweetBtn = document.getElementById("kiribanTweetBtn");
-      const copyBtn = document.getElementById("kiribanCopyBtn");
-      const plusBtn = document.getElementById("counterPlusBtn");
-
-      let currentCount = null;
-      let currentIsKiriban = false;
-
-      function buildXIntentUrl({ text, url, hashtags = [] }) {
-        const params = new URLSearchParams();
-        if (text) params.set("text", text);
-        if (url) params.set("url", url);
-        if (hashtags.length > 0) params.set("hashtags", hashtags.map(h => h.replace(/^#/, "")).join(","));
-        return `https://x.com/intent/tweet?${params.toString()}`;
-      }
-
-      function getShareUrl() {
-        return (location.protocol === "http:" || location.protocol === "https:") ? location.href.split("#")[0] : "";
-      }
-
-      function syncUI(count, isKiriban, modeLabel) {
-        currentCount = count;
-        currentIsKiriban = Boolean(isKiriban);
-
-        counterEl.textContent = String(count).padStart(6, "0");
-        bannerEl.hidden = !currentIsKiriban;
-        cardEl.classList.toggle("is-kiriban", currentIsKiriban);
-        tweetBtn.classList.toggle("is-highlighted", currentIsKiriban);
-
-        if (currentIsKiriban) {
-          statusEl.textContent = `🎉 キリ番「${count}」達成！スクショを添えてXで報告しよう（${modeLabel}）`;
-          tweetBtn.textContent = "🎉 キリ番をXで報告する！";
-        } else {
-          const next = KIRIBAN_LIST.find(n => n > count);
-          statusEl.textContent = next
-            ? `次のキリ番まであと ${next - count} 人（目標: ${next} / ${modeLabel}）`
-            : `全キリ番突破中！（${modeLabel}）`;
-          tweetBtn.textContent = "Xで報告する";
+        if (countRes.ok) {
+          const countData = await countRes.json();
+          accessEl.textContent = String(countData.count ?? 0);
         }
-      }
-
-      function applyLocalFallback(increment) {
-        const prev = Number(localStorage.getItem(FALLBACK_COUNTER_KEY) || "0");
-        const nextCount = increment ? prev + 1 : Math.max(prev, 1);
-        localStorage.setItem(FALLBACK_COUNTER_KEY, String(nextCount));
-        syncUI(nextCount, KIRIBAN_LIST.includes(nextCount), "ローカル擬似");
-      }
-
-      async function initCounter() {
-        const alreadyCounted = sessionStorage.getItem(SESSION_KEY) === "1";
-        const endpoint = alreadyCounted ? `${API_BASE}/count` : `${API_BASE}/hit`;
-        const method = alreadyCounted ? "GET" : "POST";
-
-        try {
-          const res = await fetch(endpoint, { method, mode: "cors" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-          const { count, isKiriban } = await res.json();
-          if (!alreadyCounted && method === "POST") {
-            sessionStorage.setItem(SESSION_KEY, "1");
-          }
-          syncUI(count, isKiriban, "Worker共有");
-        } catch {
-          counterEl.textContent = "------";
-          bannerEl.hidden = true;
-          applyLocalFallback(false);
+        if (clapRes.ok) {
+          const clapData = await clapRes.json();
+          clapEl.textContent = String(clapData.clapCount ?? 0);
         }
+      } catch (err) {
+        console.error("initial load failed:", err);
       }
 
-      tweetBtn?.addEventListener("click", () => {
-        const countLabel = currentCount ?? "未取得";
-        const text = currentIsKiriban
-          ? `software netuki のアクセスカウンターでキリ番「${countLabel}」を踏みました！🎉（スクショ添付推奨）`
-          : `software netuki をチェック中（現在カウント: ${countLabel}）`;
-        window.open(
-          buildXIntentUrl({
-            text,
-            url: getShareUrl(),
-            hashtags: currentIsKiriban ? ["softwarenetuki", "キリ番"] : ["softwarenetuki"]
-          }),
-          "_blank",
-          "noopener,noreferrer"
-        );
-      });
-
-      copyBtn?.addEventListener("click", async () => {
-        const countLabel = currentCount ?? "未取得";
-        const report = `software netuki のアクセスカウンターで「${countLabel}」を踏みました！ ${getShareUrl()}`.trim();
+      if (!sessionStorage.getItem(SESSION_HIT_KEY)) {
+        sessionStorage.setItem(SESSION_HIT_KEY, "1");
         try {
-          await navigator.clipboard.writeText(report);
-          const prev = copyBtn.textContent;
-          copyBtn.textContent = "コピー済み";
-          setTimeout(() => { copyBtn.textContent = prev; }, 1500);
-        } catch {
-          window.prompt("以下をコピーしてください", report);
-        }
-      });
-
-      plusBtn?.addEventListener("click", () => {
-        applyLocalFallback(true);
-      });
-
-      initCounter();
-    })();
-
-    // Cloudflare Worker 共有Web拍手（200/429/400対応・3秒クールダウン・ローカルフォールバック）
-    (() => {
-      const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
-      const CLAP_COUNT_KEY = "retro_clap_count_v1";
-      const CLAP_MSG_KEY = "retro_clap_msgs_v1";
-      const COOLDOWN_MS = 3000;
-
-      const THANK_YOU_MESSAGES = [
-        "拍手ありがとうございます！開発の励みになります。",
-        "見に来てくれてありがとう！次の更新も準備中です。",
-        "レアお礼：実はこのサイト、ダークモードの色味にかなりこだわってます。",
-        "今日もどこかでコードをいじっています。ゆっくりしていってね。"
-      ];
-
-      const clapBtn = document.getElementById("clapBtn");
-      const clapSubmitBtn = document.getElementById("clapSubmitBtn");
-      const clapCountEl = document.getElementById("clapCount");
-      const clapForm = document.getElementById("clapForm");
-      const clapInput = document.getElementById("clapMsg");
-      const clapFeedbackEl = document.getElementById("clapFeedback");
-      const clapLogEl = document.getElementById("clapLog");
-
-      if (!clapBtn || !clapCountEl || !clapForm || !clapInput || !clapFeedbackEl || !clapLogEl) return;
-
-      let clapCount = Number(localStorage.getItem(CLAP_COUNT_KEY) || "0");
-      let clapMsgs = JSON.parse(localStorage.getItem(CLAP_MSG_KEY) || "[]");
-      let cooldownTimer = null;
-      let isSending = false;
-
-      function pickRandomThankYou() {
-        return THANK_YOU_MESSAGES[Math.floor(Math.random() * THANK_YOU_MESSAGES.length)];
-      }
-
-      function showFeedback(text, isError = false) {
-        clapFeedbackEl.textContent = text;
-        clapFeedbackEl.classList.toggle("is-error", isError);
-        clapFeedbackEl.hidden = false;
-      }
-
-      function renderLocalLog() {
-        clapLogEl.innerHTML = "";
-        clapMsgs.slice(0, 5).forEach((msg) => {
-          const li = document.createElement("li");
-          li.textContent = `💬 ${msg}`;
-          clapLogEl.appendChild(li);
-        });
-      }
-
-      function setCooldown(ms = COOLDOWN_MS) {
-        clapBtn.disabled = true;
-        if (clapSubmitBtn) clapSubmitBtn.disabled = true;
-        clearTimeout(cooldownTimer);
-        cooldownTimer = setTimeout(() => {
-          if (!isSending) {
-            clapBtn.disabled = false;
-            if (clapSubmitBtn) clapSubmitBtn.disabled = false;
-          }
-        }, ms);
-      }
-
-      function saveCount(nextCount) {
-        clapCount = nextCount;
-        localStorage.setItem(CLAP_COUNT_KEY, String(clapCount));
-        clapCountEl.textContent = String(clapCount);
-      }
-
-      async function fetchSharedClapCount() {
-        clapCountEl.textContent = String(clapCount);
-        try {
-          const res = await fetch(`${API_BASE}/clap`, { method: "GET", mode: "cors" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (typeof data.clapCount === "number" && Number.isFinite(data.clapCount)) {
-            saveCount(data.clapCount);
-          }
-        } catch {
-          // 通信失敗時は localStorage の値を維持
-        }
-      }
-
-      async function sendClap(message = "") {
-        if (isSending) return;
-        isSending = true;
-        setCooldown(COOLDOWN_MS);
-
-        try {
-          const res = await fetch(`${API_BASE}/clap`, {
+          const hitRes = await fetch(`${API_BASE}/hit`, {
             method: "POST",
-            mode: "cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message })
+            headers: { "Content-Type": "application/json" }
           });
-
-          let payload = {};
-          try {
-            payload = await res.json();
-          } catch {
-            payload = {};
+          if (hitRes.ok) {
+            const hitData = await hitRes.json();
+            accessEl.textContent = String(hitData.count ?? 0);
+            maybeShowKiriban(Number(hitData.count), Boolean(hitData.isKiriban));
           }
-
-          if (res.status === 429) {
-            const waitSec = typeof payload.retryAfter === "number" ? payload.retryAfter : 10;
-            showFeedback(payload.error || `短時間に連続で送信されています。約${waitSec}秒待ってから再試行してください。`, true);
-            return;
-          }
-
-          if (res.status === 400 || res.status === 413 || res.status === 415) {
-            showFeedback(payload.error || "入力内容を確認してください。", true);
-            return;
-          }
-
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}`);
-          }
-
-          if (typeof payload.clapCount === "number" && Number.isFinite(payload.clapCount)) {
-            saveCount(payload.clapCount);
-          } else {
-            saveCount(clapCount + 1);
-          }
-
-          if (message) {
-            clapMsgs = [message, ...clapMsgs].slice(0, 20);
-            localStorage.setItem(CLAP_MSG_KEY, JSON.stringify(clapMsgs));
-            renderLocalLog();
-            clapInput.value = "";
-            showFeedback(`💌 ${pickRandomThankYou()}（コメントを送信しました）`, false);
-          } else {
-            showFeedback(`💌 ${pickRandomThankYou()}`, false);
-          }
-        } catch {
-          // 通信エラー時のフォールバック（再送できるよう入力欄は残す）
-          saveCount(clapCount + 1);
-          if (message) {
-            clapMsgs = [message, ...clapMsgs].slice(0, 20);
-            localStorage.setItem(CLAP_MSG_KEY, JSON.stringify(clapMsgs));
-            renderLocalLog();
-          }
-          showFeedback(`💌 ${pickRandomThankYou()}（通信エラーのためローカル反映中）`, true);
-        } finally {
-          isSending = false;
+        } catch (err) {
+          console.error("hit failed:", err);
         }
       }
+    }
 
-      clapBtn.addEventListener("click", () => {
-        sendClap("");
-      });
+    clapForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-      clapForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const text = clapInput.value.trim();
-        if (!text) {
-          showFeedback("一言メッセージを入力してください。", true);
-          clapInput.focus();
+      const remaining = getRemainingCooldownSeconds();
+      if (remaining > 0) {
+        clapFeedback.textContent = `連続送信防止のため、あと ${remaining} 秒お待ちください。`;
+        updateCooldownUi();
+        return;
+      }
+
+      const message = clapInput.value.trim();
+      clapButton.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE}/clap`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 429) {
+          const retryAfter = Number(data.retryAfter || COOLDOWN_SECONDS);
+          startCooldown(retryAfter);
+          clapFeedback.textContent = data.error || `あと ${retryAfter} 秒ほどお待ちください。`;
           return;
         }
-        sendClap(text);
-      });
 
-      renderLocalLog();
-      fetchSharedClapCount();
-    })();
+        if (!res.ok) {
+          clapFeedback.textContent = data.error || `送信に失敗しました（HTTP ${res.status}）。`;
+          clapButton.disabled = false;
+          return;
+        }
+
+        clapEl.textContent = String(data.clapCount ?? "");
+        clapInput.value = "";
+        startCooldown(COOLDOWN_SECONDS);
+        const msg = THANKS_MESSAGES[Math.floor(Math.random() * THANKS_MESSAGES.length)];
+        clapFeedback.textContent = msg;
+      } catch (err) {
+        console.error("clap error:", err);
+        clapFeedback.textContent = "通信エラーが発生しました。時間をおいて再度お試しください。";
+        clapButton.disabled = false;
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("[data-kiriban-close]")) {
+        hideKiribanPopup();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hideKiribanPopup();
+      }
+    });
+
+    updateCooldownUi();
+    loadInitialCounts();
   </script>
 </body>
 </html>
-```[cite: 1]
