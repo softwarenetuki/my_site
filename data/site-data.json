@@ -1,80 +1,50 @@
 {
-  "news": [
+  "works": [
     {
-      "date": "2026.12.20",
-      "type": "update",
-      "label": "記事",
-      "text": "ローカルCMSツールとサイト構成を統一しました",
-      "url": "post.html?id=001"
+      "date": "2026-12-20",
+      "title": "ぱすたび",
+      "image": "mybanners/works/item.jpeg",
+      "detail": "関東+山梨+福島+宮城対応版\nフリー切符の検索サイトです。\n電車での旅にお使いください。\nレビュー等もいただけると泣いて喜びます。",
+      "description": "関東+山梨+福島+宮城対応版\nフリー切符の検索サイトです。\n電車での旅にお使いください。\nレビュー等もいただけると泣いて喜びます。",
+      "url": "https://softwarenetuki.github.io/freepass_navi/",
+      "autoJson": true,
+      "autoNews": true
     },
     {
-      "date": "2026.12.18",
-      "type": "release",
-      "label": "公開",
-      "text": "フリー切符ナビをGitHub Pagesへ移行・公開しました",
+      "date": "2026-12-20",
+      "title": "cyber_clicker",
+      "image": "mybanners/works/cyber-clicker.png",
+      "detail": "お酒の勢いで作ってしまったゲームです。最低限の機能しか入ってないですがそれでもよろしければ遊んでみてください～",
+      "description": "お酒の勢いで作ってしまったゲームです。最低限の機能しか入ってないですがそれでもよろしければ遊んでみてください～",
+      "url": "https://softwarenetuki.github.io/cyber_clicker/",
+      "autoJson": true,
+      "autoNews": true
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-20",
+      "category": "制作物",
+      "title": "制作物公開: ぱすたび",
       "url": "https://softwarenetuki.github.io/freepass_navi/"
     },
     {
-      "date": "2026.12.15",
-      "type": "update",
-      "label": "サイト",
-      "text": "ニュース・ブログ・制作物・バナー交換の各専用ページを整備しました",
-      "url": "product.html"
-    }
-  ],
-  "posts": [
-    {
-      "id": "005",
       "date": "2026-12-20",
-      "category": "開発記",
-      "title": "自作サイト「software netukiのラボ」の記事追加ツールを実装しました（個人用）",
-      "summary": "テストで文章を追加しています。これは本文です。"
+      "category": "制作物",
+      "title": "制作物公開: cyber_clicker",
+      "url": "https://softwarenetuki.github.io/cyber_clicker/"
     },
     {
-      "id": "001",
       "date": "2026-12-20",
-      "category": "開発記",
-      "title": "ローカルCMSツールとサイト構成を統一しました",
-      "summary": "GitHub Pagesの静的サイトを壊さずに、手元のPythonアプリから記事・ニュース・制作物を追加できる仕組みを整えました。"
+      "category": "ブログ",
+      "title": "ブログ更新: はじめまして、ねつきです",
+      "url": "blog.html"
     },
     {
-      "id": "002",
-      "date": "2026-12-18",
-      "category": "Web",
-      "title": "フリー切符ナビをGitHub Pagesで公開するまで",
-      "summary": "関東・甲信越・東北のフリー切符を探すWebアプリを静的構成のまま移行した記録です。"
-    }
-  ],
-  "works": [
-    {
-      "title": "フリー切符ナビ",
-      "category": "Web",
-      "status": "live",
-      "date": "2026-12-18",
-      "summary": "関東・甲信越・東北の鉄道・バスフリー切符を検索・比較できる静的Webアプリ。",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "GitHub Pages"
-      ],
-      "url": "https://softwarenetuki.github.io/freepass_navi/",
-      "repoUrl": "https://github.com/softwarenetuki/freepass_navi"
-    },
-    {
-      "title": "ローカルCMSツール",
-      "category": "ツール",
-      "status": "live",
       "date": "2026-12-20",
-      "summary": "リポジトリ外から記事・ブログ・ニュース・制作物を追加して site-data.json と posts/*.md を更新するPythonアプリ。",
-      "stack": [
-        "Python",
-        "HTML",
-        "JSON",
-        "Markdown"
-      ],
-      "url": "",
-      "repoUrl": ""
+      "category": "記事",
+      "title": "記事更新: テスト記事",
+      "url": "post.html?slug=testing"
     }
   ]
 }

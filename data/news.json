@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "date": "2026-12-20",
+    "category": "制作物",
+    "title": "制作物公開: ぱすたび",
+    "url": "https://softwarenetuki.github.io/freepass_navi/"
+  },
+  {
+    "date": "2026-12-20",
+    "category": "制作物",
+    "title": "制作物公開: cyber_clicker",
+    "url": "https://softwarenetuki.github.io/cyber_clicker/"
+  },
+  {
+    "date": "2026-12-20",
+    "category": "ブログ",
+    "title": "ブログ更新: はじめまして、ねつきです",
+    "url": "blog.html"
+  },
+  {
+    "date": "2026-12-20",
+    "category": "記事",
+    "title": "記事更新: テスト記事",
+    "url": "post.html?slug=testing"
+  }
+]
