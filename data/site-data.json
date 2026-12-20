@@ -1,6 +1,13 @@
 {
   "news": [
     {
+      "date": "2026.12.20",
+      "type": "update",
+      "label": "記事",
+      "text": "自作サイト「software netukiのラボ」の記事追加ツールを実装しました（個人用）",
+      "url": "post.html?id=005"
+    },
+    {
       "date": "2026.12.19",
       "type": "release",
       "label": "公開",
@@ -66,6 +73,13 @@
       "body": [
         "軽量環境を入れて検証機として再活用しています。"
       ]
+    },
+    {
+      "id": "005",
+      "date": "2026-12-20",
+      "category": "開発記",
+      "title": "自作サイト「software netukiのラボ」の記事追加ツールを実装しました（個人用）",
+      "summary": "一覧カード用の文章です"
     }
   ],
   "works": [
@@ -74,7 +88,10 @@
       "type": "Webサイト",
       "title": "フリー切符ナビ",
       "description": "目的地や旅行テーマから、関東・山梨エリアで利用できるお得な鉄道フリー切符を探せる診断ガイド。",
-      "tags": ["HTML / CSS / JS", "GitHub Pages"],
+      "tags": [
+        "HTML / CSS / JS",
+        "GitHub Pages"
+      ],
       "url": "https://softwarenetuki.github.io/freepass_navi/",
       "linkLabel": "サイトを見る →",
       "external": true
@@ -84,7 +101,10 @@
       "type": "自作ゲーム（開発中）",
       "title": "経済・物流シミュレーション",
       "description": "自治体との土地交渉や倉庫・資源階層を組み合わせ、街を育てていくシングルプレイのシミュレーションゲーム。",
-      "tags": ["24×18グリッド", "開発中"],
+      "tags": [
+        "24×18グリッド",
+        "開発中"
+      ],
       "url": "archive.html",
       "linkLabel": "開発ログを見る →",
       "external": false
@@ -94,7 +114,10 @@
       "type": "Androidアプリ（開発中）",
       "title": "ジャイロ連動アラーム",
       "description": "スマホを一定時間連続で動かさないと止まらない、寝坊防止用のシンプルなアラームアプリ。",
-      "tags": ["Kotlin", "Android SDK"],
+      "tags": [
+        "Kotlin",
+        "Android SDK"
+      ],
       "url": "archive.html",
       "linkLabel": "詳細を見る →",
       "external": false
