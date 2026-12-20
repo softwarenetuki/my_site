@@ -24,12 +24,15 @@
     main { max-width:var(--max-width); margin:0 auto; padding:32px 20px 64px; }
     h1 { font-size:1.5rem; margin-bottom:8px; }
     .lead { color:var(--muted); margin-bottom:24px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px; margin-bottom:20px; }
-    .card h2 { font-size:1.15rem; margin-bottom:10px; }
-    .banner-preview { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
+    .banner-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px; display:flex; flex-direction:column; }
+    .card h2 { font-size:1.1rem; margin-bottom:10px; }
+    .banner-preview { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; min-height:56px; }
     .banner-preview img { max-width:100%; height:auto; border-radius:6px; border:1px solid var(--border); }
-    textarea { width:100%; min-height:84px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-sub); color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; }
-    .btn { margin-top:10px; padding:8px 16px; border-radius:7px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-weight:600; cursor:pointer; }
+    .banner-preview img.is-small { width:88px; height:31px; object-fit:cover; border-radius:4px; }
+    .banner-fallback { display:inline-flex; align-items:center; justify-content:center; padding:6px 10px; border-radius:4px; border:1px dashed var(--border); background:var(--surface-sub); color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.78rem; }
+    textarea { width:100%; min-height:84px; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-sub); color:var(--text); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.82rem; }
+    .btn { margin-top:10px; padding:8px 16px; border-radius:7px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-weight:600; cursor:pointer; align-self:flex-start; }
     .btn:hover { border-color:var(--accent); color:var(--accent); }
     footer { border-top:1px solid var(--border); background:var(--surface); padding:24px 20px; text-align:center; font-size:0.82rem; color:var(--muted); }
     .footer-links { display:flex; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
@@ -39,24 +42,48 @@
   <div id="site-header"></div>
   <main>
     <h1>バナー交換・リンク集</h1>
-    <p class="lead">相互リンクやバナー掲載のご利用はこちらからどうぞ。</p>
-    <section class="card">
-      <h2>当サイトバナー</h2>
-      <div class="banner-preview">
-        <img src="mybanners/mybanner.jpeg" alt="software netuki バナー" onerror="this.style.display='none'" />
-        <span style="color:var(--muted);font-size:0.88rem;">URL: [https://softwarenetuki.github.io/my_site/](https://softwarenetuki.github.io/my_site/)</span>
-      </div>
-      <textarea id="bannerCode" readonly>&lt;a href="[https://softwarenetuki.github.io/my_site/](https://softwarenetuki.github.io/my_site/)" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="[https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg](https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg)" alt="software netuki"&gt;&lt;/a&gt;</textarea>
-      <button type="button" class="btn" id="copyBannerBtn">HTMLコードをコピー</button>
-    </section>
+    <p class="lead">相互リンクやバナー掲載のご利用はこちらからどうぞ。大きいバナーと小さいバナーを用意しています。</p>
+
+    <div class="banner-grid">
+      <section class="card">
+        <h2>通常バナー（大）</h2>
+        <div class="banner-preview">
+          <img src="mybanners/mybanner.jpeg" alt="software netuki バナー（大）" onerror="this.style.display='none';document.getElementById('largeBannerFallback').hidden=false;" />
+          <span class="banner-fallback" id="largeBannerFallback" hidden>mybanners/mybanner.jpeg 未配置</span>
+          <span style="color:var(--muted);font-size:0.84rem;">URL: https://softwarenetuki.github.io/my_site/</span>
+        </div>
+        <textarea id="bannerCodeLarge" readonly>&lt;a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="https://softwarenetuki.github.io/my_site/mybanners/mybanner.jpeg" alt="software netuki"&gt;&lt;/a&gt;</textarea>
+        <button type="button" class="btn copy-btn" data-target="bannerCodeLarge">HTMLコードをコピー</button>
+      </section>
+
+      <section class="card">
+        <h2>ミニバナー（小・88×31）</h2>
+        <div class="banner-preview">
+          <img class="is-small" src="mybanners/mybanner_small.png" alt="software netuki バナー（小）" onerror="this.style.display='none';document.getElementById('smallBannerFallback').hidden=false;" />
+          <span class="banner-fallback" id="smallBannerFallback" hidden>88×31（mybanners/mybanner_small.png）</span>
+          <span style="color:var(--muted);font-size:0.84rem;">※ 画像未配置時は枠表示</span>
+        </div>
+        <textarea id="bannerCodeSmall" readonly>&lt;a href="https://softwarenetuki.github.io/my_site/" target="_blank" rel="noopener noreferrer"&gt;&lt;img src="https://softwarenetuki.github.io/my_site/mybanners/mybanner_small.png" width="88" height="31" alt="software netuki"&gt;&lt;/a&gt;</textarea>
+        <button type="button" class="btn copy-btn" data-target="bannerCodeSmall">HTMLコードをコピー</button>
+      </section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="./assets/layout.js"></script>
   <script>
-    document.getElementById('copyBannerBtn').addEventListener('click', async (e) => {
-      const code = document.getElementById('bannerCode').value, btn = e.currentTarget;
-      try { await navigator.clipboard.writeText(code); btn.textContent = 'コピー済み'; setTimeout(() => { btn.textContent = 'HTMLコードをコピー'; }, 1500); }
-      catch { window.prompt('以下をコピーしてください', code); }
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.dataset.target);
+        const code = target ? target.value : '';
+        try {
+          await navigator.clipboard.writeText(code);
+          const prev = btn.textContent;
+          btn.textContent = 'コピー済み';
+          setTimeout(() => { btn.textContent = prev; }, 1500);
+        } catch {
+          window.prompt('以下をコピーしてください', code);
+        }
+      });
     });
   </script>
 </body>
