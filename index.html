@@ -13,6 +13,7 @@
       --muted: #b5c0d6;
       --accent: #63b3ed;
       --border: #2f3d5c;
+      --danger: #f87171;
     }
 
     * {
@@ -78,6 +79,16 @@
     .stat-value {
       font-size: 24px;
       font-weight: 700;
+    }
+
+    .status-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .status-note.is-error {
+      color: var(--danger);
     }
 
     .clap-form {
@@ -193,6 +204,7 @@
           <span id="clapCount" class="stat-value">-</span>
         </div>
       </div>
+      <p id="counterStatus" class="status-note" role="status" aria-live="polite">カウンターを取得中...</p>
     </section>
 
     <section class="panel" aria-label="Web拍手">
@@ -223,6 +235,7 @@
   </div>
 
   <script>
+    // 実際の Cloudflare Worker (kiriban-counter) の URL に合わせてください
     const API_BASE = "https://kiriban-counter.softwarenetuki2500.workers.dev";
     const COOLDOWN_SECONDS = 60;
     const COOLDOWN_STORAGE_KEY = "kiriban_clap_cd_until_v1";
@@ -237,12 +250,18 @@
 
     const accessEl = document.getElementById("accessCount");
     const clapEl = document.getElementById("clapCount");
+    const counterStatusEl = document.getElementById("counterStatus");
     const clapForm = document.getElementById("clapForm");
     const clapInput = document.getElementById("clapMessage");
     const clapButton = document.getElementById("clapButton");
     const clapFeedback = document.getElementById("clapFeedback");
 
     let cooldownTimer = null;
+
+    function setCounterStatus(message, isError = false) {
+      counterStatusEl.textContent = message;
+      counterStatusEl.classList.toggle("is-error", isError);
+    }
 
     function showKiribanPopup(count) {
       const modal = document.getElementById("kiribanModal");
@@ -298,6 +317,9 @@
     }
 
     async function loadInitialCounts() {
+      let countOk = false;
+      let clapOk = false;
+
       try {
         const [countRes, clapRes] = await Promise.all([
           fetch(`${API_BASE}/count`, { cache: "no-store" }),
@@ -307,25 +329,38 @@
         if (countRes.ok) {
           const countData = await countRes.json();
           accessEl.textContent = String(countData.count ?? 0);
+          countOk = true;
         }
         if (clapRes.ok) {
           const clapData = await clapRes.json();
           clapEl.textContent = String(clapData.clapCount ?? 0);
+          clapOk = true;
+        }
+
+        if (countOk && clapOk) {
+          setCounterStatus("共有カウンターと同期済み");
+        } else {
+          setCounterStatus(
+            `取得エラー（/count: ${countRes.status}, /clap: ${clapRes.status}）`,
+            true
+          );
         }
       } catch (err) {
         console.error("initial load failed:", err);
+        setCounterStatus("通信エラー：API_BASE のURLまたはCORS設定を確認してください。", true);
       }
 
       if (!sessionStorage.getItem(SESSION_HIT_KEY)) {
-        sessionStorage.setItem(SESSION_HIT_KEY, "1");
         try {
           const hitRes = await fetch(`${API_BASE}/hit`, {
             method: "POST",
             headers: { "Content-Type": "application/json" }
           });
           if (hitRes.ok) {
+            sessionStorage.setItem(SESSION_HIT_KEY, "1");
             const hitData = await hitRes.json();
             accessEl.textContent = String(hitData.count ?? 0);
+            setCounterStatus("共有カウンターと同期済み");
             maybeShowKiriban(Number(hitData.count), Boolean(hitData.isKiriban));
           }
         } catch (err) {
