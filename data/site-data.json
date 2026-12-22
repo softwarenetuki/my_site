@@ -2,7 +2,7 @@
   "posts": [],
   "works": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-22",
       "title": "ぱすたび",
       "image": "mybanners/works/item.jpeg",
       "thumb": "mybanners/works/item.jpeg",
@@ -28,7 +28,7 @@
   ],
   "news": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-22",
       "category": "制作物",
       "type": "release",
       "label": "公開",
